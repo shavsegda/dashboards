@@ -77,6 +77,45 @@ body {
   object-fit: cover;
 }
 
+.jobs {
+  max-width: 96rem;
+  margin-inline: auto;
+  padding: 1rem clamp(2.5rem, 5.6vw, 6rem) clamp(3.5rem, 7vw, 7rem);
+}
+
+.jobs__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jobs__list li {
+  padding-top: 1.25rem;
+  border-top: 1px solid #587564;
+}
+
+.jobs h2 {
+  margin: 0 0 0.7rem;
+  color: #c4e9c7;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.4rem, 1.85vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+.jobs p {
+  max-width: 43ch;
+  margin: 0;
+  color: #d8e3d8;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
 @media (max-width: 56rem) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -94,5 +133,14 @@ body {
   .hero h1 {
     font-size: clamp(2rem, 5.5vw, 3.25rem);
     margin-bottom: 1.25rem;
+  }
+
+  .jobs {
+    max-width: 42rem;
+    padding-inline: clamp(1.25rem, 5.8vw, 3rem);
+  }
+
+  .jobs__list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
