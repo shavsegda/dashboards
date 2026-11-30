@@ -1,8 +1,34 @@
 const intakeForm = document.querySelector('#community-intake');
+const intakeDisclosure = document.querySelector('#intake-disclosure');
 const review = document.querySelector('#intake-review');
 const draft = document.querySelector('#intake-draft');
 const copyButton = document.querySelector('#intake-copy');
 const status = document.querySelector('#intake-status');
+
+function openLinkedSection() {
+  const target = document.getElementById(window.location.hash.slice(1));
+
+  if (target?.id === 'anketa') {
+    intakeDisclosure.open = true;
+    return;
+  }
+
+  let opened = false;
+  for (let disclosure = target?.closest('details'); disclosure; disclosure = disclosure.parentElement?.closest('details')) {
+    if (!disclosure.open) {
+      disclosure.open = true;
+      opened = true;
+    }
+  }
+  if (opened) {
+    window.requestAnimationFrame(() => target.scrollIntoView());
+  }
+}
+
+document.querySelector('.hero a[href="#anketa"]').addEventListener('click', () => {
+  intakeDisclosure.open = true;
+});
+window.addEventListener('hashchange', openLinkedSection);
 
 function formatAnswers(answers) {
   const text = (name) => String(answers.get(name) ?? '').trim();
@@ -66,3 +92,4 @@ copyButton.addEventListener('click', async () => {
 });
 
 intakeForm.hidden = false;
+openLinkedSection();
