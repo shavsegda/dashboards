@@ -123,17 +123,21 @@ body {
 }
 
 .jobs {
-  max-width: 96rem;
-  margin-inline: auto;
-  padding: 1rem clamp(2.5rem, 5.6vw, 6rem) clamp(3.5rem, 7vw, 7rem);
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #183b32;
 }
 
 .jobs__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.5rem, 4vw, 4rem);
-  margin: 0;
-  padding: 0;
+  width: 100%;
+  max-width: 96rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5.6vw, 6rem);
   list-style: none;
 }
 
@@ -616,13 +620,10 @@ body {
     margin-bottom: 1.25rem;
   }
 
-  .jobs {
-    max-width: 42rem;
-    padding-inline: clamp(1.25rem, 5.8vw, 3rem);
-  }
-
   .jobs__list {
     grid-template-columns: minmax(0, 1fr);
+    max-width: 42rem;
+    padding-inline: clamp(1.25rem, 5.8vw, 3rem);
   }
 
   .benefits__content {
