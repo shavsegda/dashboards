@@ -220,6 +220,12 @@ body {
   background: #e0ebdd;
 }
 
+.work-explanation--trial {
+  color-scheme: dark;
+  background: #183b32;
+  color: #f4f6ec;
+}
+
 .work-explanation__content {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
