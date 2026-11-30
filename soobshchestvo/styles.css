@@ -210,6 +210,50 @@ body {
   color: #f4f6ec;
 }
 
+.work-explanation {
+  color-scheme: light;
+  background: #eeeadd;
+  color: #122d28;
+}
+
+.work-explanation__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 6vw, 6rem);
+  max-width: 96rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 7.5vw, 7.5rem) clamp(2.5rem, 5.6vw, 6rem);
+}
+
+.work-explanation h2 {
+  max-width: 17ch;
+  margin: 0 0 1.25rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.15rem, 3.9vw, 3.9rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+
+.work-explanation p {
+  max-width: 56ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.175rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.work-explanation__details {
+  align-self: center;
+}
+
+.work-explanation .work-explanation__outcome {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid #a9ac95;
+}
+
 @media (max-width: 56rem) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -246,5 +290,11 @@ body {
 
   .benefits h2 {
     max-width: none;
+  }
+
+  .work-explanation__content {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 42rem;
+    padding-inline: clamp(1.25rem, 5.8vw, 3rem);
   }
 }
