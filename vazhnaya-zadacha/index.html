@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Важная задача бизнеса — Алексей Шаповалов</title>
+  <meta name="description" content="Помогаю собственнику и команде довести до результата одну важную задачу, которая застряла.">
+  <meta name="theme-color" content="#f7f5ef">
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f7f5ef;
+      --ink: #182622;
+      --muted: #42514a;
+      --accent: #a04b32;
+      --line: #d6d8cf;
+      --frame: #234a41;
+      --soft-green: #e7eee7;
+      --gutter: clamp(1.25rem, 4.5vw, 5rem);
+      --masthead-height: clamp(3.5rem, 8vw, 5.25rem);
+      --frame-offset: clamp(0.5rem, 1vw, 0.875rem);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .wrap {
+      width: min(100%, 90rem);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .masthead {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .masthead .wrap {
+      display: flex;
+      align-items: center;
+      min-height: var(--masthead-height);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-block: 0.5rem;
+      color: inherit;
+      font-size: clamp(1rem, 1.35vw, 1.125rem);
+      font-weight: 600;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .brand::before {
+      flex: none;
+      width: 0.375rem;
+      height: 1.125rem;
+      background: var(--accent);
+      content: "";
+    }
+
+    .brand:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .brand:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 0.375rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      align-items: center;
+      min-height: calc(100vh - var(--masthead-height) - 1px);
+      min-height: calc(100svh - var(--masthead-height) - 1px);
+      gap: clamp(2.5rem, 6vw, 6.25rem);
+      padding-block: clamp(3rem, 8vh, 7.5rem);
+    }
+
+    h1 {
+      max-width: 17em;
+      margin: 0;
+      font-size: clamp(2.75rem, 4.4vw, 4.65rem);
+      font-weight: 610;
+      letter-spacing: -0.047em;
+      line-height: 1.06;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .hero-copy p {
+      max-width: 38rem;
+      margin: clamp(1.25rem, 3vw, 2.25rem) 0 0;
+      color: var(--muted);
+      font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
+      line-height: 1.55;
+    }
+
+    .portrait {
+      margin: 0 var(--frame-offset) var(--frame-offset) 0;
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      background: var(--frame);
+      box-shadow: var(--frame-offset) var(--frame-offset) 0 var(--frame);
+      object-fit: cover;
+      object-position: 49% center;
+    }
+
+    .approach,
+    .vision {
+      background: var(--frame);
+      color: var(--canvas);
+    }
+
+    .cost-layout,
+    .approach-layout,
+    .benefits-layout,
+    .owner-impact-layout,
+    .vision-layout,
+    .faq-layout,
+    .pricing-layout,
+    .start-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      align-items: start;
+      gap: clamp(2.5rem, 6vw, 6.25rem);
+      padding-block: clamp(3.25rem, 9vw, 8.5rem);
+    }
+
+    .cost-of-delay h2,
+    .priority h2,
+    .approach h2,
+    .outcomes h2,
+    .benefits h2,
+    .story h2,
+    .owner-impact h2,
+    .process h2,
+    .vision h2,
+    .faq h2,
+    .pricing h2,
+    .start h2 {
+      max-width: 17em;
+      margin: 0;
+      font-size: clamp(2rem, 3.8vw, 3.75rem);
+      font-weight: 610;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .cost-copy,
+    .owner-impact-copy,
+    .approach-copy,
+    .vision-copy {
+      max-width: 37rem;
+      color: var(--soft-green);
+      font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
+      line-height: 1.6;
+    }
+
+    .cost-copy p,
+    .owner-impact-copy p,
+    .approach-copy p,
+    .vision-copy p {
+      margin: 0;
+    }
+
+    .cost-copy p + p,
+    .owner-impact-copy p + p,
+    .approach-copy p + p,
+    .vision-copy p + p {
+      margin-top: 1.25em;
+    }
+
+    .cost-of-delay {
+      background: #efe3d9;
+    }
+
+    .cost-of-delay h2 {
+      max-width: 13ch;
+      font-size: clamp(2.25rem, 5vw, 4.75rem);
+      line-height: 1.06;
+    }
+
+    .cost-copy,
+    .owner-impact-copy {
+      color: var(--ink);
+    }
+
+    .outcomes {
+      padding-block: clamp(3.25rem, 9vw, 8.5rem);
+    }
+
+    .outcomes-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3.5vw, 3.5rem);
+      margin: clamp(2rem, 4vw, 4rem) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .outcomes-list li {
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+    }
+
+    .outcomes-list li::before {
+      display: block;
+      margin-bottom: 0.7rem;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 600;
+      content: counter(list-item) ".";
+    }
+
+    .outcomes-list h3,
+    .benefits-list h3,
+    .work-step h3,
+    .faq-answer h3,
+    .pricing h3,
+    .start-details h3 {
+      margin: 0;
+      font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+      font-weight: 610;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+
+    .outcomes-list p,
+    .benefits-list p,
+    .faq-answer p,
+    .pricing-details p,
+    .start-details p,
+    .work-step > p,
+    .work-step dd {
+      max-width: 42rem;
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+      line-height: 1.55;
+    }
+
+    .benefits,
+    .owner-impact,
+    .pricing,
+    .start {
+      background: var(--soft-green);
+    }
+
+    .benefits-layout,
+    .faq-layout,
+    .pricing-layout,
+    .start-layout {
+      grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
+    }
+
+    .benefits-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .benefits-list li + li {
+      margin-top: 1.5rem;
+      border-top: 1px solid #c1d0c3;
+      padding-top: 1.5rem;
+    }
+
+    .faq-answer p + p {
+      margin-top: 1em;
+    }
+
+    .faq-answer + .faq-answer {
+      margin-top: 2rem;
+      border-top: 1px solid var(--line);
+      padding-top: 2rem;
+    }
+
+    .pricing-offer {
+      max-width: 25rem;
+      margin-top: 1.75rem;
+    }
+
+    .pricing-amount {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      font-size: 1.0625rem;
+      line-height: 1.2;
+    }
+
+    .pricing-amount strong {
+      color: var(--ink);
+      font-size: clamp(2rem, 3.4vw, 3.25rem);
+      font-weight: 650;
+      letter-spacing: -0.045em;
+    }
+
+    .pricing-details div + div {
+      margin-top: 1.5rem;
+    }
+
+    .pricing-details .annual-price {
+      border-top: 1px solid #c1d0c3;
+      padding-top: 1.5rem;
+    }
+
+    .start-facts {
+      margin: 1.25rem 0 0;
+      color: var(--muted);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .start-contact {
+      display: inline-flex;
+      align-items: center;
+      min-height: 3rem;
+      margin-top: 1.5rem;
+      border: 0;
+      border-radius: 0.25rem;
+      padding: 0.75rem 1.125rem;
+      background: var(--frame);
+      color: var(--canvas);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1.0625rem;
+      font-weight: 650;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .start-contact:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .start-contact:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 0.25rem;
+    }
+
+    .start-contact[hidden] {
+      display: none;
+    }
+
+    .application-form {
+      margin-top: 1.75rem;
+    }
+
+    .application-field + .application-field {
+      margin-top: 1rem;
+    }
+
+    .application-field label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+
+    .application-field input,
+    .application-field select,
+    .application-field textarea {
+      display: block;
+      width: 100%;
+      min-height: 2.875rem;
+      border: 1px solid #8b9b8e;
+      border-radius: 0.25rem;
+      padding: 0.625rem 0.75rem;
+      background: var(--canvas);
+      color: var(--ink);
+      font: inherit;
+      line-height: 1.35;
+    }
+
+    .application-field select {
+      appearance: none;
+      padding-inline-end: 2rem;
+      background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+        linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+      background-position: right 1.1875rem center, right 0.875rem center;
+      background-repeat: no-repeat;
+      background-size: 0.3125rem 0.3125rem;
+    }
+
+    .application-field textarea {
+      resize: vertical;
+    }
+
+    .application-field :is(input, select, textarea):focus-visible {
+      outline: 2px solid var(--frame);
+      outline-offset: 0.125rem;
+    }
+
+    .application-note {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .start-details div + div {
+      margin-top: 1.5rem;
+    }
+
+    .story,
+    .priority {
+      padding-block: clamp(3.25rem, 9vw, 8.5rem);
+    }
+
+    .story-content,
+    .priority-content {
+      max-width: 43rem;
+      margin-inline: auto;
+    }
+
+    .story-copy,
+    .priority-copy {
+      margin-top: clamp(1.75rem, 4vw, 3.5rem);
+      font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+      line-height: 1.6;
+    }
+
+    .story-copy p,
+    .priority-copy p {
+      margin: 0;
+    }
+
+    .story-copy p + p,
+    .priority-copy p + p {
+      margin-top: 1.2em;
+    }
+
+    .story-dialogue,
+    .priority-decision {
+      border-inline-start: 2px solid var(--accent);
+      padding-inline-start: 1rem;
+    }
+
+    .process {
+      border-top: 1px solid var(--line);
+    }
+
+    .process .wrap {
+      padding-block: clamp(3.25rem, 9vw, 8.5rem);
+    }
+
+    .work-step {
+      display: grid;
+      grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(2rem, 5vw, 5rem);
+      margin-top: clamp(2rem, 4vw, 4rem);
+      border-top: 1px solid var(--line);
+      padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .work-step dl {
+      margin: 0;
+    }
+
+    .work-step > p {
+      margin: 0;
+    }
+
+    .work-step dl div + div {
+      margin-top: 1.4rem;
+    }
+
+    .work-step dt {
+      color: var(--accent);
+      font-size: 1.0625rem;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    .work-step dd {
+      margin-top: 0.4rem;
+    }
+
+    @media (max-width: 52rem) {
+      .hero,
+      .cost-layout,
+      .approach-layout,
+      .outcomes-list,
+      .benefits-layout,
+      .owner-impact-layout,
+      .work-step,
+      .vision-layout,
+      .faq-layout,
+      .pricing-layout,
+      .start-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(1.75rem, 5vw, 3rem);
+      }
+
+      .hero {
+        padding-block: clamp(2rem, 5vw, 3.25rem) 3rem;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 6.5vw, 3.75rem);
+      }
+
+      .portrait {
+        width: min(calc(100% - var(--frame-offset)), 27rem);
+      }
+
+      .portrait img {
+        aspect-ratio: 5 / 4;
+        object-position: center 43%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="/">Алексей Шаповалов</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Помогаю собственнику и команде довести до результата одну важную задачу, которая застряла.</h1>
+        <p>Вместе выясняем, где остановилась работа и почему, выбираем, что изменить первым, и проверяем это в деле. Вы видите, что сработало, а команда понимает, как двигаться дальше.</p>
+      </div>
+
+      <figure class="portrait">
+        <img src="../images/aleksey.jpg" alt="Алексей Шаповалов" width="700" height="700">
+      </figure>
+    </section>
+
+    <section class="cost-of-delay" aria-labelledby="cost-of-delay-title">
+      <div class="cost-layout wrap">
+        <h2 id="cost-of-delay-title">Задача стоит. Бизнес уже за это платит.</h2>
+        <div class="cost-copy">
+          <p>Вы даёте команде ещё неделю. У людей и так много работы, и вы хотите дать им время справиться самим.</p>
+          <p>К следующей сверке руководители снова потратили время на один и тот же вопрос. Кто-то переделал уже готовую работу. Какую-то другую задачу пришлось отложить. И когда вас снова просят вмешаться, вы смотрите в календарь и ищете, что перенести на этот раз.</p>
+          <p>В плане виден перенос срока. Цену этого переноса можно посчитать. Сколько часов ушло на повторные обсуждения и переделки? Что команда могла бы сделать за это время? Какие деньги бизнес потратил сверх плана или получил позже?</p>
+          <p><strong>Во что вам обойдётся ещё один месяц, если оставить всё как есть?</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="priority wrap" aria-labelledby="priority-title">
+      <div class="priority-content">
+        <h2 id="priority-title">Стоит ли заняться застрявшей задачей сейчас?</h2>
+        <div class="priority-copy">
+          <p>У команды уже есть план. Если вы захотите сдвинуть застрявшую задачу, придётся выделить на неё людей и время. Значит, какая-то другая работа подождёт. Вы уже дали по ней обещания, и менять приоритет неприятно.</p>
+          <p>Поставьте рядом две задачи. Одну, которая застряла, и ту, с которой придётся снять людей. Что случится с каждой, если дать ей подождать ещё месяц? Где бизнес потеряет деньги? Какие сроки сдвинутся? Что потом будет труднее исправить?</p>
+          <p class="priority-decision"><strong>Если отложить застрявшую задачу дороже и вы видите, как её сдвинуть, выделите ей людей и место в плане.</strong> Если сейчас важнее другая работа, назначьте дату, когда вернётесь к решению.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" aria-labelledby="approach-title">
+      <div class="approach-layout wrap">
+        <h2 id="approach-title">Выбрать задачу, за которую стоит взяться, и довести её до результата</h2>
+        <div class="approach-copy">
+          <p>Сначала договариваемся, что должно измениться для бизнеса. Смотрим, поможет ли в этом задача, которой уже занята команда. Если к нужному результату ведёт другая задача, берём её.</p>
+          <p>Затем разбираемся, что мешает работе, и вместе с командой пробуем первое изменение. Сверяем, что получилось, с тем, о чём договорились в начале. По результатам решаем, что закрепить и что изменить дальше.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="outcomes wrap" aria-labelledby="outcomes-title">
+      <h2 id="outcomes-title">Что должно получиться по ходу работы</h2>
+      <ol class="outcomes-list" role="list">
+        <li>
+          <h3>Вы выбрали задачу и договорились о результате.</h3>
+          <p>Понятно, за что команда берётся сейчас, что должно измениться для бизнеса и по чему вы поймёте, что получилось.</p>
+        </li>
+        <li>
+          <h3>У команды есть первое изменение для проверки.</h3>
+          <p>Понятно, где застревает работа, что попробовать, кто запустит изменение и когда вы посмотрите на результат.</p>
+        </li>
+        <li>
+          <h3>Вы знаете, что делать после пробы.</h3>
+          <p>Видно, что изменилось в работе команды. По этим данным вы решаете, что закрепить, что поправить и за что взяться дальше.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="benefits" aria-labelledby="benefits-title">
+      <div class="benefits-layout wrap">
+        <h2 id="benefits-title">Что вы получите</h2>
+        <ul class="benefits-list" role="list">
+          <li>
+            <h3>Поймёте, куда направить время команды.</h3>
+            <p>Сравните, во что обойдётся отсрочка задачи и какую работу придётся отложить, если взяться за неё сейчас.</p>
+          </li>
+          <li>
+            <h3>Увидите, где нужно ваше участие.</h3>
+            <p>Будет ясно, что команда может сделать сама и какое решение ей нужно от вас, чтобы продвинуться.</p>
+          </li>
+          <li>
+            <h3>Сможете решить, стоит ли вкладываться дальше.</h3>
+            <p>После пробы увидите, как изменился нужный показатель и сколько усилий это потребовало. По этим данным решите, стоит ли закреплять изменение или пробовать другой ход.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="story wrap" aria-labelledby="story-title">
+      <div class="story-content">
+        <h2 id="story-title">Узнаёте себя?</h2>
+        <div class="story-copy">
+          <p>На планёрке доходите до задачи, которую собирались закрыть ещё в прошлом месяце.</p>
+          <p class="story-dialogue">— Что с ней?<br>— В работе. Давайте до пятницы.</p>
+          <p><strong>Пятницу уже называли.</strong></p>
+          <p>Один руководитель говорит, что ждёт ответа от соседнего отдела. Другой говорит, что всё давно передал. Вы уже готовы сказать: «Скиньте мне переписку, сам разберусь».</p>
+          <p>Вы знаете, как это будет. Откроете переписку, соберёте людей, попробуете принять решение прямо на встрече. А потом заглянете в календарь и будете искать, куда перенести разговор, который и так откладывали дважды.</p>
+          <p>Можно дать команде ещё неделю. Только что за эту неделю должно произойти? Почему на этот раз получится? И стоит ли снимать людей с другой работы ради задачи, в которой вы уже сами начали сомневаться?</p>
+          <p>Хочется, чтобы команда довела дело до конца. И если ей действительно нужно ваше решение, хочется узнать об этом вовремя, пока вы ещё можете помочь.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="owner-impact" aria-labelledby="owner-impact-title">
+      <div class="owner-impact-layout wrap">
+        <h2 id="owner-impact-title">Из-за застрявшей задачи вы снова откладываете свои дела</h2>
+        <div class="owner-impact-copy">
+          <p>У вас есть дела, для которых нужно ваше время. Вы уже выделили его в календаре. Потом застрявшая задача снова возвращается. Вы читаете переписку, собираете руководителей и решаете, что делать дальше. Команда уходит работать, а вы переносите своё дело на завтра.</p>
+          <p>Если это повторяется, вы начинаете планировать неделю с запасом на то, что снова придётся вмешаться. Дела, которыми вы сами хотели заняться, остаются на потом. Даже в свободный час вы прикидываете, где ещё может понадобиться ваше решение.</p>
+          <p>Вспомните, что вы отложили из-за этой задачи за последний месяц. <strong>Где действительно нужно ваше решение? Что должно измениться, чтобы в остальных случаях команда могла продолжать сама?</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 id="process-title">Как мы работаем</h2>
+        <article class="work-step" aria-labelledby="work-result-title">
+          <h3 id="work-result-title">На первой встрече решаем, как быть с застрявшей задачей</h3>
+          <dl>
+            <div>
+              <dt>Как я помогаю.</dt>
+              <dd>Встречаемся один на один. Смотрим, что команда уже сделала и может ли продолжить по текущему плану. Если нужны дополнительные люди или время, сравниваем, во что обойдётся отсрочка и какую другую работу придётся отложить, если взяться за задачу сейчас.</dd>
+            </div>
+            <div>
+              <dt>Что вы получаете.</dt>
+              <dd>Понимаете, дать ли команде ещё время, принять решение самому или направить людей на другую задачу. Если для решения пока мало данных, знаете, что уточнить у ответственного.</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="work-step" aria-labelledby="strategy-session-title">
+          <h3 id="strategy-session-title">Стратсессия с командой по одной важной задаче</h3>
+          <dl>
+            <div>
+              <dt>Как я помогаю.</dt>
+              <dd>Собираем руководителей, от которых зависит результат. Договариваемся, что должно измениться для бизнеса и по чему вы это увидите. Разбираем недавние случаи, чтобы понять, где застревает работа и что ей мешает. Выбираем одно изменение и договариваемся, кто его запустит, на каких задачах попробует и когда сверим результат.</dd>
+            </div>
+            <div>
+              <dt>Что вы получаете.</dt>
+              <dd>Команда выходит с планом первой пробы. Ответственный знает, что делать, а вы знаете, когда ждать данных и по чему судить, помогло ли изменение. Если для выбора изменения пока мало сведений, договариваемся, кто их соберёт и когда вернёмся к решению.</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="work-step" aria-labelledby="quarter-support-title">
+          <h3 id="quarter-support-title">Работаем с командой в течение квартала</h3>
+          <p>Раз в неделю разбираем, что получилось, где работа снова застряла и что попробовать дальше. Раз в месяц собираемся на четыре часа, чтобы посмотреть на продвижение к цели квартала и при необходимости поправить план.</p>
+        </article>
+        <article class="work-step" aria-labelledby="final-session-title">
+          <h3 id="final-session-title">На финальной стратсессии подводим итог и начинаем следующий цикл</h3>
+          <p>Сравниваем результат с тем, о чём договорились на старте. Разбираем, какие изменения помогли, где расчёт не оправдался и чему команда научилась. Решаем, что закрепить и какую задачу взять в следующий цикл.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="pricing" aria-labelledby="pricing-title">
+      <div class="pricing-layout wrap">
+        <div>
+          <h2 id="pricing-title">Сколько стоит работа</h2>
+          <div class="pricing-offer">
+            <h3>Работа над одной важной задачей</h3>
+            <p class="pricing-amount"><strong>1&#8239;300&#8239;000&nbsp;₽</strong> за квартал</p>
+          </div>
+        </div>
+        <div class="pricing-details">
+          <div>
+            <h3>Над чем работаем</h3>
+            <p>Вместе выбираем задачу, которая приблизит нужный результат для бизнеса. Разбираемся, где застряла работа, и помогаем команде проверить изменения на практике.</p>
+          </div>
+          <div>
+            <h3>Что входит</h3>
+            <p>Стартовая стратсессия с командой, еженедельные сверки, четырёхчасовые встречи раз в месяц и финальная стратсессия.</p>
+          </div>
+          <div>
+            <h3>Что вы получаете</h3>
+            <p>К концу квартала по согласованному показателю видно, чего достигла команда и какие изменения стоит закрепить. Вы понимаете, что команда может вести дальше сама и где понадобится ваше решение.</p>
+          </div>
+          <div>
+            <h3>Первая встреча оплачивается отдельно</h3>
+            <p>Разбор один на один стоит 50&#8239;000&nbsp;₽. На нём вы решаете, нужна ли работа на квартал. Если продолжаете, общая стоимость с первой встречей — <strong>1&#8239;350&#8239;000&nbsp;₽</strong>.</p>
+          </div>
+          <div class="annual-price">
+            <h3>Работа на год — 5&#8239;200&#8239;000&nbsp;₽</h3>
+            <p>Выбираем одну цель бизнеса и работаем над ней четыре квартала. По итогам каждого квартала смотрим на результат и решаем, за какую задачу браться дальше. С первой встречей общая стоимость — <strong>5&#8239;250&#8239;000&nbsp;₽</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vision" aria-labelledby="vision-title">
+      <div class="vision-layout wrap">
+        <h2 id="vision-title">Спокойнее поручать команде важные задачи</h2>
+        <div class="vision-copy">
+          <p>На планёрке команда показывает, что уже сделала, что будет дальше и где ей нужно ваше решение. Вы знаете, чего ждать к следующей сверке, и можете спокойно вернуться к своей работе.</p>
+          <p>За квартал вы проходите этот путь на одной реальной задаче. Этот опыт пригодится, когда застрянет следующая. Вы сможете вместе с командой понять, что мешает, выбрать, что изменить, и увидеть, помогло ли это.</p>
+          <p>Так у вас появляется больше уверенности, что на команду можно опереться, и больше внимания на решения, которые требуют именно вашего участия.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="faq-layout wrap">
+        <h2 id="faq-title">Ответы на сомнения</h2>
+        <div>
+          <article class="faq-answer" aria-labelledby="faq-change-title">
+            <h3 id="faq-change-title">Мы уже обсуждали эту задачу. Почему на этот раз что-то изменится?</h3>
+            <p>На стратсессии фиксируем, <strong>что команда попробует в работе, кто за это отвечает и к какой дате смотрим результат</strong>.</p>
+            <p>На следующей встрече я прошу показать конкретный случай. Если слышу «в работе», спрашиваю: что уже сделали, где встали и чьё решение ждём?</p>
+            <p>Если команда вернулась к старому порядку, выясняем, что ей помешало. Если новый порядок попробовали, а результат остался прежним, пересматриваем решение. <strong>Так работаем весь квартал. Каждую неделю смотрим, что произошло на деле, и решаем, что делать дальше.</strong></p>
+          </article>
+          <article class="faq-answer" aria-labelledby="faq-time-title">
+            <h3 id="faq-time-title">Сколько времени это займёт у меня и у руководителей?</h3>
+            <p>Раз в неделю встречаемся примерно на полтора часа, раз в месяц — на четыре. Перед стартом сверяем календарь и договариваемся, где нужно ваше участие, а где достаточно ответственного за задачу.</p>
+            <p>На само изменение тоже понадобится время. Перед пробой смотрим, кто её проведёт, сколько работы это добавит и что ради неё придётся сдвинуть. Вы решаете, стоит ли выделять на это время команды.</p>
+          </article>
+          <article class="faq-answer" aria-labelledby="faq-industry-title">
+            <h3 id="faq-industry-title">Как вы поможете, если пока плохо знаете наш бизнес?</h3>
+            <p>Начинаю с одной застрявшей задачи. Прошу показать, что команда уже пробовала и где работа встала. Если два руководителя объясняют задержку по-разному, разбираем с ними один и тот же случай. Так выясняем, на каких фактах держится каждая версия и что ещё надо узнать.</p>
+            <p>Ваши люди знают бизнес изнутри. Я веду разбор и помогаю выбрать, что изменить первым и как проверить, помогло ли это. Если выбор зависит от отраслевой детали, разбираем её с человеком, который отвечает за этот участок.</p>
+          </article>
+          <article class="faq-answer" aria-labelledby="faq-team-title">
+            <h3 id="faq-team-title">Что делать, если команда воспримет ваше участие как проверку?</h3>
+            <p>Перед стратсессией мы с вами договариваемся, какой вопрос вы выносите команде. На встрече вы объясняете, какой результат хотите получить и какие свои решения готовы пересмотреть.</p>
+            <p>Если разговор уходит в «соседний отдел опять тормозит», я возвращаю его к конкретному случаю. Что передали? Какого решения ждали? У кого были полномочия его принять? Так у каждого есть возможность рассказать, что он видел, а у команды — договориться, что изменить в работе.</p>
+          </article>
+          <article class="faq-answer" aria-labelledby="faq-budget-title">
+            <h3 id="faq-budget-title">Как понять, стоит ли эта задача трёх месяцев работы и бюджета?</h3>
+            <p>На первой встрече смотрим, во что вам уже обходится задержка и что изменится для бизнеса, если задачу решить. Сопоставляем это с бюджетом проекта и временем, которое понадобится от вашей команды.</p>
+            <p>Если задачу можно сдвинуть одним вашим решением или короткой пробой, я скажу об этом прямо. Если берёмся за квартал, заранее договариваемся, по какой цифре или по какому результату в работе вы будете судить, стоило ли за него браться.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="start" aria-labelledby="start-title">
+      <div class="start-layout wrap">
+        <div>
+          <h2 id="start-title">Начните с разбора одной застрявшей задачи</h2>
+          <p class="start-facts">Один на один · 1,5 часа · 50&#8239;000 ₽</p>
+          <a class="start-contact" id="direct-telegram-contact" href="https://t.me/shapovalov_vsegda">Обсудить задачу в Telegram</a>
+          <form class="application-form" id="application-form" hidden>
+            <div class="application-field">
+              <label for="application-name">Как к вам обращаться?</label>
+              <input id="application-name" name="applicant" type="text" autocomplete="given-name" maxlength="100" required>
+            </div>
+            <div class="application-field">
+              <label for="application-role">Какая у вас роль в этой задаче?</label>
+              <select id="application-role" name="role" required>
+                <option value="" selected disabled>Выберите вариант</option>
+                <option>Собственник</option>
+                <option>Руководитель, который отвечает за задачу</option>
+                <option>Другая роль</option>
+              </select>
+            </div>
+            <div class="application-field">
+              <label for="application-stage">Команда уже пробовала решить задачу?</label>
+              <select id="application-stage" name="stage" required>
+                <option value="" selected disabled>Выберите вариант</option>
+                <option>Да, и работа остановилась</option>
+                <option>Пробуем сейчас, но продвижения пока нет</option>
+                <option>Ещё не начинали</option>
+              </select>
+            </div>
+            <div class="application-field">
+              <label for="application-task">Какую задачу хотите обсудить?</label>
+              <textarea id="application-task" name="task" rows="4" maxlength="800" aria-describedby="application-task-note" required></textarea>
+              <p class="application-note" id="application-task-note">В двух-трёх фразах расскажите, какого результата вы ждёте и что сейчас происходит.</p>
+            </div>
+            <button class="start-contact" type="submit" aria-describedby="application-send-note">Открыть заявку в Telegram</button>
+            <p class="application-note" id="application-send-note">В чате с Алексеем откроется готовое сообщение. Нажмите «Отправить», чтобы Алексей смог ответить вам там же.</p>
+          </form>
+        </div>
+        <div class="start-details">
+          <div>
+            <h3>Что решим</h3>
+            <p>Можно ли ещё рассчитывать, что команда доведёт задачу до результата с текущим планом. Где ей нужно ваше решение и когда стоит пересмотреть план.</p>
+          </div>
+          <div>
+            <h3>Как пройдёт встреча</h3>
+            <p>Приходите с одной задачей. Заранее готовиться не нужно. Вместе разберём, чего ждали к этому сроку, что команда уже сделала и какой шаг она может сделать сама. В конце запишем ваше решение или конкретный факт, который нужно уточнить, чтобы его принять.</p>
+          </div>
+          <div>
+            <h3>С чем вы уйдёте</h3>
+            <p>Будет понятно, чего ждать от команды к следующей сверке, что решать самому или куда стоит перенаправить людей. Когда знаете, в какой момент ваше участие действительно нужно, проще дать команде работать и спокойно вернуться к своим делам.</p>
+          </div>
+          <div>
+            <h3>Когда я предложу работу на квартал</h3>
+            <p>Если результат важен для бизнеса, команде нужно изменить порядок работы и потребуется время, чтобы проверить изменения. На встрече также посмотрим, готовы ли вы выделить на это людей и время.</p>
+            <p>Если задачу можно сдвинуть одним решением или короткой пробой, на этом и остановимся. Вы уйдёте с понятным следующим шагом.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const applicationForm = document.querySelector('#application-form');
+    const directTelegramContact = document.querySelector('#direct-telegram-contact');
+    const applicationTextFields = [
+      [applicationForm.elements.namedItem('applicant'), 'Напишите, как к вам обращаться.'],
+      [applicationForm.elements.namedItem('task'), 'Коротко опишите задачу.'],
+    ];
+
+    for (const [field] of applicationTextFields) {
+      field.addEventListener('input', () => field.setCustomValidity(''));
+    }
+
+    applicationForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      for (const [field, message] of applicationTextFields) {
+        field.setCustomValidity(field.value.trim() ? '' : message);
+      }
+      if (!applicationForm.reportValidity()) return;
+
+      const answers = new FormData(applicationForm);
+      const message = [
+        'Алексей, здравствуйте! Хочу обсудить разбор задачи.',
+        '',
+        `Имя: ${answers.get('applicant').trim()}`,
+        `Роль: ${answers.get('role')}`,
+        `Что уже пробовали: ${answers.get('stage')}`,
+        '',
+        'Задача',
+        answers.get('task').trim(),
+      ].join('\n');
+
+      const telegramUrl = new URL(directTelegramContact.href);
+      telegramUrl.searchParams.set('text', message);
+      window.location.assign(telegramUrl.href);
+    });
+
+    applicationForm.hidden = false;
+    directTelegramContact.hidden = true;
+  </script>
+</body>
+</html>
