@@ -116,6 +116,64 @@ body {
   text-wrap: pretty;
 }
 
+.benefits {
+  color-scheme: light;
+  background: #e0ebdd;
+  color: #122d28;
+}
+
+.benefits__content {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(2rem, 7vw, 7rem);
+  max-width: 96rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 7.5vw, 7.5rem) clamp(2.5rem, 5.6vw, 6rem);
+}
+
+.benefits h2,
+.benefits dt {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.benefits h2 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 4.4vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.034em;
+}
+
+.benefits__list {
+  margin: 0;
+}
+
+.benefits__list > div {
+  padding: 1.35rem 0 1.55rem;
+  border-top: 1px solid #9bb2a0;
+}
+
+.benefits__list > div:last-child {
+  padding-bottom: 0;
+}
+
+.benefits dt {
+  margin-bottom: 0.55rem;
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  line-height: 1.2;
+}
+
+.benefits dd {
+  max-width: 62ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
 @media (max-width: 56rem) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -142,5 +200,15 @@ body {
 
   .jobs__list {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .benefits__content {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 42rem;
+    padding-inline: clamp(1.25rem, 5.8vw, 3rem);
+  }
+
+  .benefits h2 {
+    max-width: none;
   }
 }
