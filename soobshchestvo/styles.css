@@ -216,6 +216,10 @@ body {
   color: #122d28;
 }
 
+.work-explanation--matching {
+  background: #e0ebdd;
+}
+
 .work-explanation__content {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -246,6 +250,10 @@ body {
 
 .work-explanation__details {
   align-self: center;
+}
+
+.work-explanation__scenarios p + p {
+  margin-top: 1.1rem;
 }
 
 .work-explanation .work-explanation__outcome {
