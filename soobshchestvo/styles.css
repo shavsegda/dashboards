@@ -174,6 +174,42 @@ body {
   text-wrap: pretty;
 }
 
+.recognition {
+  padding: clamp(3.25rem, 8.5vw, 8.5rem) clamp(1.25rem, 5.8vw, 4rem);
+}
+
+.recognition__content {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.recognition h2 {
+  margin: 0 0 clamp(1.5rem, 3.2vw, 2.5rem);
+  color: #c4e9c7;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.25rem, 4.4vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.034em;
+  text-wrap: pretty;
+}
+
+.recognition p {
+  margin: 0;
+  color: #d8e3d8;
+  font-size: clamp(1rem, 1.35vw, 1.225rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.recognition p + p {
+  margin-top: 1.15rem;
+}
+
+.recognition strong {
+  color: #f4f6ec;
+}
+
 @media (max-width: 56rem) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
