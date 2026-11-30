@@ -7,7 +7,8 @@
     <meta name="description" content="Онлайн-сообщество для тех, кто ищет новый круг людей, с которыми можно обсуждать важные вопросы жизни и работы.">
     <title>Сообщество о жизни и работе</title>
     <link rel="canonical" href="https://shapovalov-aleksey.ru/soobshchestvo/">
-    <link rel="stylesheet" href="styles.css?v=10">
+    <link rel="stylesheet" href="styles.css?v=11">
+    <script src="questionnaire.js" defer></script>
   </head>
   <body>
     <main>
@@ -16,6 +17,10 @@
           <h1>Когда хочется большего, <em>нужен новый круг</em></h1>
           <p>Вам предложили новую роль. Вы думаете о своём деле. Или хотите понять, почему с близким человеком снова не складывается разговор. Здесь можно обсудить это с людьми, которые проходили через похожее. Они расскажут, что пробовали сами, и зададут вопросы, до которых вы ещё не дошли.</p>
           <p>После разговора у вас может появиться идея, которую хочется проверить. И человек, которому потом хочется рассказать, что получилось.</p>
+          <div class="hero__action">
+            <a class="action" href="#anketa">Заполнить анкету</a>
+            <span>Участие — <strong>10 000 ₽ в месяц</strong></span>
+          </div>
         </div>
         <figure class="hero__art">
           <img src="assets/new-circle.webp" alt="" width="1122" height="1402" fetchpriority="high">
@@ -79,6 +84,121 @@
             <p class="work-explanation__outcome"><strong>На выходе — черновик просьбы о знакомстве.</strong> Например: «Хочу поговорить с человеком, который уже принимал готовую команду, и спросить, как он договаривался о полномочиях». Вы сможете поправить текст своими словами. С таким запросом проще попросить о знакомстве и сразу объяснить собеседнику, какой разговор вам нужен.</p>
           </div>
         </div>
+
+        <section class="intake" id="anketa" aria-labelledby="questionnaire-title">
+          <h3 id="questionnaire-title">Анкета перед созвоном</h3>
+          <p>Выберите близкие варианты и коротко расскажите о своей ситуации. Анкета соберёт черновик просьбы о знакомстве. Если вы добавите случай из своего опыта, в черновике будет видно и с чем к вам можно обратиться.</p>
+
+          <form id="community-intake" hidden>
+            <fieldset class="intake__group">
+              <legend>С кем вы хотите поговорить?</legend>
+              <fieldset class="intake__choices">
+                <legend>С чем вам сейчас хочется разобраться?</legend>
+                <div class="intake__options">
+                  <label><input type="checkbox" name="topics" value="Понять поведение людей"> Понять поведение людей</label>
+                  <label><input type="checkbox" name="topics" value="Принять решение о команде или работе"> Принять решение о команде или работе</label>
+                  <label><input type="checkbox" name="topics" value="Освоиться в новой роли"> Освоиться в новой роли</label>
+                  <label><input type="checkbox" name="topics" value="Выбрать, чем заняться дальше"> Выбрать, чем заняться дальше</label>
+                  <label><input type="checkbox" name="topics" value="Понять, как действовать в меняющейся среде"> Понять, как действовать в меняющейся среде</label>
+                  <label><input type="checkbox" name="topics" value="Пока формулирую свой вопрос"> Другое или пока трудно сформулировать</label>
+                </div>
+              </fieldset>
+
+              <div class="intake__field">
+                <label for="intake-situation">Когда вам захотелось обсудить этот вопрос? Что произошло?</label>
+                <p class="intake__hint" id="intake-situation-hint">Можно начать со слов «Я понял, что хочу с кем-то поговорить, когда…»</p>
+                <textarea id="intake-situation" name="situation" rows="3" maxlength="1000" aria-describedby="intake-situation-hint" required></textarea>
+              </div>
+
+              <fieldset class="intake__choices">
+                <legend>Что вы хотите унести из разговора?</legend>
+                <div class="intake__options">
+                  <label><input type="checkbox" name="goals" value="Услышать, как другой человек поступил в похожей ситуации"> Услышать, как другой человек поступил в похожей ситуации</label>
+                  <label><input type="checkbox" name="goals" value="Получить взгляд со стороны"> Получить взгляд со стороны</label>
+                  <label><input type="checkbox" name="goals" value="Сверить своё решение"> Сверить своё решение</label>
+                  <label><input type="checkbox" name="goals" value="Понять, что попробовать дальше"> Понять, что попробовать дальше</label>
+                </div>
+              </fieldset>
+
+              <div class="intake__field">
+                <label for="intake-question">Какого ответа вам сейчас не хватает, чтобы решить, что делать дальше?</label>
+                <textarea id="intake-question" name="question" rows="3" maxlength="800" required></textarea>
+              </div>
+
+              <div class="intake__field">
+                <label for="intake-person">Чей опыт вам пригодился бы?</label>
+                <p class="intake__hint" id="intake-person-hint">Если уже знаете, продолжите фразу «Хочу поговорить с человеком, который…»</p>
+                <textarea id="intake-person" name="person" rows="2" maxlength="400" aria-describedby="intake-person-hint"></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset class="intake__group">
+              <legend>С чем к вам можно обратиться?</legend>
+              <p class="intake__hint">Этот блок можно заполнить, если уже есть случай, которым хочется поделиться.</p>
+
+              <div class="intake__field">
+                <label for="intake-experience">Вспомните один такой случай. Какая задача тогда стояла перед вами?</label>
+                <p class="intake__hint" id="intake-experience-hint">Подсказка — с каким вопросом к вам недавно обращались за советом?</p>
+                <textarea id="intake-experience" name="experience" rows="3" maxlength="1000" aria-describedby="intake-experience-hint"></textarea>
+              </div>
+
+              <fieldset class="intake__choices">
+                <legend>Какова была ваша роль в этом случае?</legend>
+                <div class="intake__options">
+                  <label><input type="radio" name="role" value="Видел, как это происходило"> Видел, как это происходило</label>
+                  <label><input type="radio" name="role" value="Участвовал в работе"> Участвовал в работе</label>
+                  <label><input type="radio" name="role" value="Сам отвечал за часть задачи"> Сам отвечал за часть задачи</label>
+                  <label><input type="radio" name="role" value="Сам отвечал за весь результат"> Сам отвечал за весь результат</label>
+                </div>
+              </fieldset>
+
+              <div class="intake__field">
+                <label for="intake-result">Что вы сделали или заметили и чем всё закончилось?</label>
+                <p class="intake__hint" id="intake-result-hint">Если вы принимали решение, расскажите, кого оно затронуло и когда стал виден результат. Если важны размер команды, бюджет или срок, можно указать их примерно.</p>
+                <textarea id="intake-result" name="result" rows="3" maxlength="1000" aria-describedby="intake-result-hint"></textarea>
+              </div>
+
+              <fieldset class="intake__choices">
+                <legend>Как вы готовы помочь другим участникам?</legend>
+                <div class="intake__options">
+                  <label><input type="checkbox" name="offers" value="Рассказать, как действовал в похожей ситуации"> Рассказать о своём опыте</label>
+                  <label><input type="checkbox" name="offers" value="Обсудить чужой вариант решения"> Обсудить чужой вариант решения</label>
+                  <label><input type="checkbox" name="offers" value="Порекомендовать ресурс"> Порекомендовать ресурс</label>
+                  <label><input type="checkbox" name="offers" value="Познакомить с кем-то"> Познакомить с кем-то</label>
+                </div>
+              </fieldset>
+
+              <div class="intake__field">
+                <label for="intake-sharing">Что о вашем опыте можно рассказать при знакомстве?</label>
+                <textarea id="intake-sharing" name="sharing" rows="2" maxlength="500"></textarea>
+              </div>
+            </fieldset>
+
+            <div class="intake__actions">
+              <button type="submit" class="action">Собрать черновик</button>
+            </div>
+          </form>
+
+          <noscript>
+            <p>Можно рассказать о своём вопросе прямо в <a href="https://t.me/shapovalov_vsegda" target="_blank" rel="noopener noreferrer">Telegram Алексея</a>.</p>
+          </noscript>
+
+          <div class="intake__review" id="intake-review" hidden>
+            <label for="intake-draft">Ваш черновик</label>
+            <p class="intake__hint" id="intake-draft-hint">Поправьте текст, если нужно. Затем скопируйте его, откройте Telegram, вставьте в чат с Алексеем и отправьте.</p>
+            <textarea id="intake-draft" rows="9" aria-describedby="intake-draft-hint"></textarea>
+            <div class="intake__actions">
+              <button type="button" id="intake-copy" class="action">Скопировать ответы</button>
+              <a class="action action--outline" href="https://t.me/shapovalov_vsegda" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+            </div>
+            <p class="intake__hint" id="intake-status" role="status"></p>
+          </div>
+
+          <div class="intake__next">
+            <h3>Что будет после отправки</h3>
+            <p>Алексей прочитает ваше сообщение в Telegram и предложит время для созвона. На нём вы обсудите, чей опыт и какие лекции пригодятся для вашего вопроса. Если захочется попробовать, сможете выбрать встречу и начать с одного месяца за 10 000 ₽.</p>
+          </div>
+        </section>
       </section>
 
       <section class="work-explanation work-explanation--sage" aria-labelledby="find-a-person-title">
@@ -112,7 +232,7 @@
         <div class="work-explanation__content">
           <h2 id="choose-a-meeting-title">Выберите, с какой встречи начать</h2>
           <div class="work-explanation__details">
-            <p>На созвоне Алексей покажет условия первого месяца. Вы узнаете, сколько стоит участие, что в него входит и когда пройдут ближайшие встречи. Сможете посмотреть темы, свериться с календарём и выбрать встречу, с которой вам интересно начать.</p>
+            <p>Участие стоит 10 000 ₽ в месяц. На созвоне Алексей расскажет, что входит в первый месяц и когда пройдут ближайшие встречи. Сможете посмотреть темы, свериться с календарём и выбрать встречу, с которой вам интересно начать.</p>
             <p class="work-explanation__outcome">После созвона условия останутся у вас. Можно спокойно решить, подходит ли ближайший месяц или удобнее присоединиться позже. Стоимость годового участия можно узнать заранее, а решение принять после того, как вы попробуете формат.</p>
           </div>
         </div>

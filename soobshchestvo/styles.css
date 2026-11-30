@@ -14,6 +14,33 @@ body {
   margin: 0;
 }
 
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  background: #c4e9c7;
+  color: #122d28;
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action:hover {
+  background: #d8f0da;
+}
+
+.action:focus-visible {
+  outline: 2px solid #a0cd9d;
+  outline-offset: 4px;
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
@@ -56,6 +83,24 @@ body {
 
 .hero p + p {
   margin-top: 1rem;
+}
+
+.hero__action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.15rem;
+  margin-top: 1.55rem;
+}
+
+.hero__action span {
+  color: #d8e3d8;
+  line-height: 1.4;
+}
+
+.hero__action strong {
+  color: #f4f6ec;
+  white-space: nowrap;
 }
 
 .hero__art {
@@ -266,6 +311,173 @@ body {
   margin-top: 1.35rem;
   padding-top: 1.15rem;
   border-top: 1px solid #a9ac95;
+}
+
+.intake {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 0 clamp(1.25rem, 5.8vw, 3rem) clamp(3rem, 7.5vw, 7rem);
+  scroll-margin-top: 1.5rem;
+}
+
+.intake h3 {
+  margin: 0 0 0.8rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.75rem, 3.2vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+
+.intake form:not([hidden]) {
+  display: grid;
+  gap: 1.35rem;
+  margin-top: 1.75rem;
+}
+
+.intake__group {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.1rem, 3vw, 1.85rem);
+  border: 1px solid #a9ac95;
+  border-radius: 0.5rem;
+}
+
+.intake__group > legend {
+  padding-inline: 0.45rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.intake__choices {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.intake__choices legend {
+  margin-bottom: 0.55rem;
+  padding: 0;
+  font-weight: 650;
+}
+
+.intake__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.5rem 1rem;
+}
+
+.intake__options label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding-block: 0.3rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.intake__options input {
+  flex: 0 0 auto;
+  margin: 0.24rem 0 0;
+  accent-color: #305849;
+}
+
+.intake__group > * + * {
+  margin-top: 1.35rem;
+}
+
+.intake__group > legend + * {
+  margin-top: 0;
+}
+
+.intake__field > label,
+.intake__review > label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.intake .intake__hint {
+  margin-bottom: 0.6rem;
+  color: #405950;
+  font-size: 0.925rem;
+  line-height: 1.5;
+}
+
+.intake textarea {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #8c9b87;
+  border-radius: 0.45rem;
+  background: #faf8f0;
+  color: #122d28;
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.intake textarea:focus-visible,
+.intake input:focus-visible,
+.intake .action:focus-visible {
+  outline: 2px solid #305849;
+  outline-offset: 3px;
+}
+
+.intake__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.intake .action {
+  background: #122d28;
+  color: #f4f6ec;
+}
+
+.intake .action:hover {
+  background: #305849;
+}
+
+.intake .action--outline {
+  border-color: #305849;
+  background: transparent;
+  color: #122d28;
+}
+
+.intake .action--outline:hover {
+  background: #e0ebdd;
+}
+
+.intake__review {
+  margin-top: 1.75rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid #8c9b87;
+  border-radius: 0.5rem;
+  background: #e0ebdd;
+}
+
+.intake__review .intake__actions,
+.intake__review [role='status'] {
+  margin-top: 0.9rem;
+}
+
+.intake__review [role='status']:empty {
+  margin: 0;
+}
+
+.intake__next {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #a9ac95;
+}
+
+.intake__next h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
 }
 
 .closing {
