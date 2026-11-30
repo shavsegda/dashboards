@@ -269,6 +269,17 @@ body {
   background: #e0ebdd;
 }
 
+.work-explanation--screen {
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.work-explanation--screen > .work-explanation__content {
+  width: 100%;
+}
+
 .work-explanation--trial {
   color-scheme: dark;
   background: #183b32;
