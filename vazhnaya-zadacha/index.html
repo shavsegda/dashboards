@@ -162,6 +162,7 @@
     .approach-layout,
     .benefits-layout,
     .owner-impact-layout,
+    .advisor-layout,
     .vision-layout,
     .faq-layout,
     .pricing-layout,
@@ -180,6 +181,7 @@
     .benefits h2,
     .story h2,
     .owner-impact h2,
+    .advisor h2,
     .process h2,
     .vision h2,
     .faq h2,
@@ -264,6 +266,7 @@
     .screen-copy h3,
     .outcomes-list h3,
     .benefits-list h3,
+    .advisor h3,
     .work-step h3,
     .faq-answer h3,
     .pricing h3,
@@ -290,6 +293,7 @@
 
     .outcomes-list p,
     .benefits-list p,
+    .advisor p,
     .faq-answer p,
     .pricing-details p,
     .start-details p,
@@ -310,6 +314,7 @@
 
     .benefits-layout,
     .faq-layout,
+    .advisor-layout,
     .pricing-layout,
     .start-layout {
       grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
@@ -502,6 +507,33 @@
       padding-inline-start: 1rem;
     }
 
+    .advisor .advisor-intro {
+      margin-top: 1.25rem;
+    }
+
+    .advisor-role + .advisor-role,
+    .advisor-disagreement {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.5rem;
+    }
+
+    .advisor a {
+      color: var(--frame);
+      font-weight: 600;
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.18em;
+    }
+
+    .advisor a:hover {
+      color: var(--accent);
+    }
+
+    .advisor a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 0.2rem;
+    }
+
     .process {
       border-top: 1px solid var(--line);
     }
@@ -595,6 +627,7 @@
       .outcomes-list,
       .benefits-layout,
       .owner-impact-layout,
+      .advisor-layout,
       .vision-layout,
       .faq-layout,
       .pricing-layout,
@@ -755,6 +788,39 @@
           <p>Если это повторяется, вы начинаете планировать неделю с запасом на то, что снова придётся вмешаться. Дела, которыми вы сами хотели заняться, остаются на потом. Даже в свободный час вы прикидываете, где ещё может понадобиться ваше решение.</p>
           <h3>Определите, где нужно ваше решение</h3>
           <p>Вспомните, что вы отложили из-за этой задачи за последний месяц. <strong>Где действительно нужно ваше решение? Что должно измениться, чтобы в остальных случаях команда могла продолжать сама?</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="advisor" aria-labelledby="advisor-title">
+      <div class="advisor-layout wrap">
+        <div>
+          <h2 id="advisor-title">Кто будет работать с вами</h2>
+          <p class="advisor-intro"><strong>Алексей Шаповалов.</strong> В этом проекте я работаю с вами и вашей командой в четырёх ролях.</p>
+        </div>
+        <div class="advisor-copy">
+          <div class="advisor-role">
+            <h3>Организационный консультант</h3>
+            <p>Помогаю выбрать важную задачу и понять, что мешает её решить. Вы видите, где нужно ваше решение, а где стоит изменить порядок работы команды. Прошёл программу по управлению человеческими ресурсами <a href="https://umich.edu/">Университета Мичигана</a>.</p>
+          </div>
+          <div class="advisor-role">
+            <h3>Фасилитатор</h3>
+            <p>Веду стратсессии с руководителями. Помогаю сверить разные версии и договориться, какого результата ждём, кто за что отвечает и когда посмотрим, что получилось.</p>
+          </div>
+          <div class="advisor-role">
+            <h3>Бизнес-трекер</h3>
+            <p>На регулярных встречах разбираем, что команда попробовала и что изменилось. Вы вовремя видите, где работа снова застревает, а команда знает, что делать до следующей сверки. В профессиональном спорте я занимался физической подготовкой спортсменов олимпийских сборных к Играм. Оттуда взял привычку проверять прогресс по ходу работы и вовремя поправлять план.</p>
+            <p>В этих ролях работал с руководителями из <a href="https://alfabank.ru/">Альфа-Банка</a>, <a href="https://www.localrent.com/ru/about/">Localrent</a> и финтех-сервиса <a href="https://gosoblako.com/">GOSOBLAKO</a>.</p>
+          </div>
+          <div class="advisor-role">
+            <h3>Преподаватель управленческих навыков</h3>
+            <p>Учу руководителей на их собственной задаче ставить проверяемую цель, пробовать изменения и разбирать результаты. Команда сможет применить этот способ к следующей задаче самостоятельно. Выступал на площадках <a href="https://mguu.ru/">Университета Правительства Москвы</a>, <a href="https://www.corpmsp.ru/">Корпорации МСП</a> и <a href="https://evolve.ru/">Университета Эволюции</a>.</p>
+          </div>
+          <div class="advisor-disagreement">
+            <h3>Как я веду разговор при разногласиях</h3>
+            <p>Если я вижу ситуацию иначе, скажу об этом прямо и объясню, на какой случай опираюсь. Например, команда ждёт решения собственника, а собственник считает, что давно передал ей полномочия. Я помогу обеим сторонам разобраться, какого решения ждут и кто может его принять.</p>
+            <p>Перед встречей с командой мы с вами договоримся, что из разговора один на один стоит обсудить вместе.</p>
+          </div>
         </div>
       </div>
     </section>
