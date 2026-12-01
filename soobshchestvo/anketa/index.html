@@ -8,7 +8,7 @@
     <link rel="canonical" href="https://shapovalov-aleksey.ru/soobshchestvo/anketa/">
     <link rel="stylesheet" href="../styles.css?v=18">
     <script src="../metrika.js?v=1" data-counter-id="114803002" defer></script>
-    <script src="../questionnaire.js?v=4" defer></script>
+    <script src="../questionnaire.js?v=5" defer></script>
   </head>
   <body class="intake-page">
     <main class="intake">
@@ -19,7 +19,7 @@
       <form id="community-intake" hidden>
         <ol class="intake__sequence" role="list" aria-label="Порядок отправки анкеты">
           <li>Ответить</li>
-          <li>Проверить</li>
+          <li>Открыть чат</li>
           <li>Отправить в Telegram</li>
         </ol>
         <p class="intake__hint">Достаточно описать ситуацию и написать, какого ответа вам сейчас не хватает.</p>
@@ -110,8 +110,11 @@
           </fieldset>
         </details>
 
-        <div class="intake__actions">
-          <button type="submit" class="action">Продолжить к отправке</button>
+        <div>
+          <p class="intake__hint">Откроется чат с Алексеем с готовым текстом. Нажмите «Отправить» в Telegram.</p>
+          <div class="intake__actions">
+            <button type="submit" class="action">Отправить в Telegram</button>
+          </div>
         </div>
       </form>
 
@@ -120,8 +123,8 @@
       </noscript>
 
       <div class="intake__review" id="intake-review" hidden>
-        <label for="intake-draft">Проверьте ответы перед отправкой</label>
-        <p class="intake__hint" id="intake-draft-hint">Поправьте текст, если нужно. Скопируйте ответы и откройте чат с Алексеем. Вставьте текст и нажмите «Отправить» в Telegram.</p>
+        <label for="intake-draft">Ваше сообщение для Алексея</label>
+        <p class="intake__hint" id="intake-draft-hint">Если чат открылся без текста, скопируйте ответы, вставьте их в Telegram и отправьте Алексею.</p>
         <textarea id="intake-draft" rows="9" aria-describedby="intake-draft-hint"></textarea>
         <div class="intake__actions">
           <button type="button" id="intake-copy" class="action">Скопировать ответы</button>

@@ -49,9 +49,21 @@ function initializeIntake(intakeForm) {
   const review = document.querySelector('#intake-review');
   const draft = document.querySelector('#intake-draft');
   const copyButton = document.querySelector('#intake-copy');
+  const telegramLink = document.querySelector('#intake-telegram');
+  const telegramChat = telegramLink.href;
   const status = document.querySelector('#intake-status');
 
   const requiredFields = [...intakeForm.querySelectorAll('textarea[required]')];
+
+  function updateTelegramLink() {
+    const url = new URL(telegramChat);
+    url.searchParams.set('text', draft.value);
+    const fits = draft.value.length <= 4096 && url.href.length <= 7500;
+    telegramLink.href = fits ? url.href : telegramChat;
+    return fits;
+  }
+
+  draft.addEventListener('input', updateTelegramLink);
 
   for (const field of requiredFields) {
     field.addEventListener('input', () => field.setCustomValidity(''));
@@ -69,7 +81,12 @@ function initializeIntake(intakeForm) {
       status.textContent = '';
       review.hidden = false;
       document.dispatchEvent(new Event('smysl:intake-ready'));
-      draft.focus();
+      if (updateTelegramLink()) {
+        telegramLink.click();
+      } else {
+        status.textContent = 'Ответы не помещаются в ссылку. Скопируйте текст и вставьте его в чате.';
+        draft.focus();
+      }
     }
   });
 
