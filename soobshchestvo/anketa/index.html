@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#edeadb">
     <title>Анкета перед созвоном — Онлайн-сообщество «Смысл»</title>
     <link rel="canonical" href="https://shapovalov-aleksey.ru/soobshchestvo/anketa/">
-    <link rel="stylesheet" href="../styles.css?v=15">
+    <link rel="stylesheet" href="../styles.css?v=18">
     <script src="../questionnaire.js?v=3" defer></script>
   </head>
   <body class="intake-page">
@@ -16,6 +16,11 @@
       <p>Расскажите, с чем хотите разобраться и чей опыт сейчас пригодился бы. Ваши ответы помогут Алексею подготовиться к созвону и понять, какие темы стоит обсудить на встречах сообщества.</p>
 
       <form id="community-intake" hidden>
+        <ol class="intake__sequence" role="list" aria-label="Порядок отправки анкеты">
+          <li>Ответить</li>
+          <li>Проверить</li>
+          <li>Отправить в Telegram</li>
+        </ol>
         <p class="intake__hint">Достаточно описать ситуацию и написать, какого ответа вам сейчас не хватает.</p>
         <fieldset class="intake__group">
           <legend>С кем вы хотите поговорить?</legend>
@@ -115,7 +120,7 @@
 
       <div class="intake__review" id="intake-review" hidden>
         <label for="intake-draft">Проверьте ответы перед отправкой</label>
-        <p class="intake__hint" id="intake-draft-hint">Поправьте текст, если нужно. Скопируйте ответы, откройте чат в Telegram и отправьте их Алексею.</p>
+        <p class="intake__hint" id="intake-draft-hint">Поправьте текст, если нужно. Скопируйте ответы и откройте чат с Алексеем. Вставьте текст и нажмите «Отправить» в Telegram.</p>
         <textarea id="intake-draft" rows="9" aria-describedby="intake-draft-hint"></textarea>
         <div class="intake__actions">
           <button type="button" id="intake-copy" class="action">Скопировать ответы</button>

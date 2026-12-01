@@ -145,19 +145,28 @@ body {
 }
 
 .jobs__list {
+  --list-gutter: clamp(2.5rem, 5.6vw, 6rem);
+  --list-top: clamp(3rem, 7vw, 6rem);
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.5rem, 4vw, 4rem);
   width: 100%;
   max-width: 108rem;
   margin: 0 auto;
-  padding: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5.6vw, 6rem);
+  padding: var(--list-top) var(--list-gutter);
   list-style: none;
+}
+
+.jobs__list::before {
+  position: absolute;
+  inset: var(--list-top) var(--list-gutter) auto;
+  border-top: 1px solid #587564;
+  content: '';
 }
 
 .jobs__list li {
   padding-top: 1.25rem;
-  border-top: 1px solid #587564;
 }
 
 .jobs h2 {
@@ -334,8 +343,31 @@ body {
   margin-top: clamp(1.25rem, 3vw, 2rem);
 }
 
-.section-art--meeting {
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+.recognition__content--calendar {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem) minmax(0, 17rem);
+  grid-template-areas:
+    'title title'
+    'story art';
+  gap: clamp(1.5rem, 3.2vw, 2.5rem);
+  align-items: start;
+  max-width: 64rem;
+}
+
+.recognition__content--calendar h2 {
+  grid-area: title;
+  max-width: 46rem;
+  margin: 0;
+}
+
+.recognition__calendar-copy {
+  grid-area: story;
+}
+
+.section-art--calendar {
+  grid-area: art;
+  max-width: 17rem;
+  border: 1px solid #587564;
 }
 
 .work-explanation__details {
@@ -390,6 +422,29 @@ body {
   margin: 0;
   font-size: clamp(1rem, 1.4vw, 1.125rem);
   line-height: 1.6;
+}
+
+.intake__sequence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  margin: 0;
+  padding: 0;
+  color: #305849;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.intake__sequence li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.intake__sequence li + li::before {
+  content: '→' / '';
 }
 
 .intake form:not([hidden]) {
@@ -725,6 +780,38 @@ body {
   text-wrap: pretty;
 }
 
+.journey__path {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem 1rem;
+  margin: 0 0 clamp(1.65rem, 3.5vw, 3rem);
+  padding: 0;
+  border-block: 1px solid #9bb2a0;
+  font-weight: 650;
+  line-height: 1.4;
+  list-style-position: inside;
+}
+
+.journey__path li {
+  padding-block: 0.75rem;
+  text-wrap: pretty;
+}
+
+.journey__path li::marker {
+  color: #305849;
+}
+
+.journey__meeting {
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.journey__meeting figcaption {
+  margin-top: 0.65rem;
+  color: #305849;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
 .journey__steps {
   margin: 0;
   padding: 0;
@@ -790,6 +877,20 @@ body {
     padding-inline: clamp(1.25rem, 5.8vw, 3rem);
   }
 
+  .jobs__list::before {
+    content: none;
+  }
+
+  .jobs__list li {
+    border-top: 1px solid #587564;
+  }
+
+  .recognition__content--calendar {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'art' 'story';
+    max-width: 44rem;
+  }
+
   .benefits__content {
     grid-template-columns: minmax(0, 1fr);
     max-width: 42rem;
@@ -808,6 +909,11 @@ body {
 }
 
 @media (max-width: 42rem) {
+  .journey__path {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 0.8rem;
+  }
+
   .intake__options {
     grid-template-columns: minmax(0, 1fr);
   }
