@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Квартальный практикум Алексея Шаповалова для руководителей, у которых застряли рабочие проекты.">
+  <meta name="theme-color" content="#f5f4ed">
+  <link rel="canonical" href="https://shapovalov-aleksey.ru/kvartalny-praktikum/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Квартальный практикум для руководителей — Алексей Шаповалов">
+  <meta property="og:description" content="Одна важная бизнес-задача и три месячных цикла работы с командой.">
+  <meta property="og:url" content="https://shapovalov-aleksey.ru/kvartalny-praktikum/">
+  <title>Квартальный практикум для руководителей — Алексей Шаповалов</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #172a26;
+      background: #f5f4ed;
+      font-synthesis: none;
+      --paper: #f5f4ed;
+      --ink: #172a26;
+      --secondary: #425750;
+      --forest: #19382e;
+      --lime: #d3ef86;
+      --line: #c8d0bb;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    .wrap {
+      width: min(100% - 2.5rem, 76rem);
+      margin-inline: auto;
+    }
+
+    .masthead {
+      padding-block: 1.3rem;
+      border-block-end: 1px solid var(--line);
+    }
+
+    .masthead p {
+      margin: 0;
+      font-size: .9375rem;
+      font-weight: 650;
+      letter-spacing: -.015em;
+    }
+
+    .hero {
+      display: grid;
+      align-items: center;
+      gap: 2rem;
+      padding-block: 3.5rem 2.5rem;
+    }
+
+    h1 {
+      max-inline-size: 15ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 8.5vw, 5.55rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -.065em;
+      overflow-wrap: break-word;
+    }
+
+    .hero-copy > p {
+      max-inline-size: 39ch;
+      margin: 1.5rem 0 1.75rem;
+      color: var(--secondary);
+      font-size: clamp(1.05rem, 2.05vw, 1.36rem);
+      line-height: 1.5;
+    }
+
+    .contact {
+      display: inline-flex;
+      min-block-size: 3.5rem;
+      align-items: center;
+      padding: .8rem 1.2rem;
+      border: 1px solid var(--forest);
+      border-radius: .25rem;
+      background: var(--forest);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 620;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .contact:hover {
+      background: #2f5446;
+    }
+
+    .contact:focus-visible {
+      outline: 3px solid #785000;
+      outline-offset: 4px;
+    }
+
+    .project-diagram {
+      position: relative;
+      min-inline-size: 0;
+      aspect-ratio: 1.6;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), #fff1 calc(12.5% - 1px) 12.5%),
+        repeating-linear-gradient(0deg, transparent 0 calc(12.5% - 1px), #fff1 calc(12.5% - 1px) 12.5%),
+        var(--forest);
+    }
+
+    .project-diagram span {
+      position: absolute;
+      display: block;
+      border-color: var(--lime);
+      border-style: solid;
+    }
+
+    .project-diagram .route-a {
+      inset: 24% 26% 50% 12%;
+      border-width: 1px 1px 0 0;
+      opacity: .7;
+    }
+
+    .project-diagram .route-b {
+      inset: 50% 12% 24% 48%;
+      border-width: 1px 0 0 1px;
+      opacity: .7;
+    }
+
+    .project-diagram .route-c {
+      inset: 50% 12% auto;
+      border-width: 1px 0 0;
+    }
+
+    .project-diagram .node {
+      inline-size: clamp(.55rem, 1.3vw, 1rem);
+      aspect-ratio: 1;
+      border-width: 1px;
+      border-radius: 50%;
+      background: var(--forest);
+      transform: translate(-50%, -50%);
+    }
+
+    .project-diagram .node-a {
+      inset: 24% auto auto 12%;
+    }
+
+    .project-diagram .node-b {
+      inset: 50% auto auto 12%;
+    }
+
+    .project-diagram .node-c {
+      inset: 50% auto auto 48%;
+      background: var(--lime);
+    }
+
+    .project-diagram .node-d {
+      inset: 50% auto auto 74%;
+      background: var(--lime);
+    }
+
+    .project-diagram .node-e {
+      inset: 76% auto auto 88%;
+    }
+
+    .description {
+      padding-block: 3rem 3.8rem;
+      background: #e6ebd9;
+    }
+
+    .description-content {
+      display: grid;
+      gap: 1.25rem;
+      max-inline-size: 52rem;
+    }
+
+    .description p {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.25vw, 1.47rem);
+      line-height: 1.48;
+      letter-spacing: -.018em;
+    }
+
+    .description p:first-child {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.65rem, 3.15vw, 2.6rem);
+      line-height: 1.21;
+      letter-spacing: -.04em;
+    }
+
+    .stages {
+      display: grid;
+      gap: 2rem;
+      padding-block: 3rem 3.8rem;
+    }
+
+    .stage {
+      min-inline-size: 0;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--line);
+    }
+
+    .stage h2 {
+      margin: 0 0 .8rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -.04em;
+      overflow-wrap: break-word;
+    }
+
+    .stage p {
+      max-inline-size: 58ch;
+      margin: 0;
+      color: var(--secondary);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .outcomes {
+      padding-block: 3.5rem 4rem;
+      background: var(--forest);
+      color: var(--paper);
+    }
+
+    .outcomes-layout {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .outcomes h2 {
+      max-inline-size: 18ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.5vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.05em;
+      overflow-wrap: break-word;
+    }
+
+    .outcomes-list {
+      margin: 0;
+      padding: 0;
+      border-block-end: 1px solid #6d8075;
+      list-style: none;
+    }
+
+    .outcomes-list li {
+      padding-block: 1.15rem 1.2rem;
+      border-block-start: 1px solid #6d8075;
+    }
+
+    .outcomes-list h3 {
+      margin: 0 0 .45rem;
+      color: var(--lime);
+      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+      font-weight: 650;
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+
+    .outcomes-list p {
+      max-inline-size: 58ch;
+      margin: 0;
+      color: #e6ebd9;
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .recognition {
+      padding-block: 3.75rem 4rem;
+      background: #f3ede2;
+    }
+
+    .recognition-content {
+      max-inline-size: 54rem;
+    }
+
+    .recognition h2 {
+      margin: 0 0 1.75rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.35rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    .recognition-list {
+      margin: 0;
+      padding: 0;
+      border-block-end: 1px solid #cfc7b8;
+      list-style: none;
+    }
+
+    .recognition-list li {
+      display: grid;
+      gap: .55rem;
+      padding-block: 1.2rem 1.4rem;
+      border-block-start: 1px solid #cfc7b8;
+    }
+
+    .recognition-list h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-weight: 400;
+      line-height: 1.22;
+      letter-spacing: -.025em;
+    }
+
+    .recognition-list p {
+      max-inline-size: 58ch;
+      margin: 0;
+      color: var(--secondary);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .delay-cost {
+      padding-block: 3.75rem 4rem;
+      background: #e6ebd9;
+    }
+
+    .delay-cost h2 {
+      max-inline-size: 22ch;
+      margin: 0 0 1.85rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.35rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    .delay-items {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .delay-items article {
+      min-inline-size: 0;
+      padding-block-start: 1.1rem;
+      border-block-start: 1px solid #aeb9a3;
+    }
+
+    .delay-cost h3 {
+      margin: 0 0 .65rem;
+      color: var(--forest);
+      font-size: clamp(1.17rem, 1.9vw, 1.45rem);
+      font-weight: 650;
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+
+    .delay-cost p {
+      max-inline-size: 64ch;
+      margin: 0;
+      color: var(--secondary);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .delay-check {
+      margin-block-start: 2rem;
+      padding: 1.25rem 1.25rem 1.4rem;
+      border-inline-start: .2rem solid var(--forest);
+      background: var(--paper);
+    }
+
+    .leadership-time {
+      padding-block: 3.75rem 4rem;
+      border-block-end: 1px solid var(--line);
+    }
+
+    .leadership-time-layout {
+      display: grid;
+      gap: 1.8rem;
+    }
+
+    .leadership-time h2 {
+      max-inline-size: 19ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 4.25vw, 4.15rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -.05em;
+      overflow-wrap: break-word;
+    }
+
+    .leadership-time-stories {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .leadership-time-stories article + article {
+      padding-block-start: 1.5rem;
+      border-block-start: 1px solid var(--line);
+    }
+
+    .leadership-time h3 {
+      margin: 0 0 .45rem;
+      color: var(--forest);
+      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+      font-weight: 650;
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+
+    .leadership-time p {
+      max-inline-size: 62ch;
+      margin: 0;
+      color: var(--secondary);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .leadership-time .leadership-time-question {
+      padding-block-start: 1.5rem;
+      border-block-start: 2px solid var(--forest);
+      color: var(--ink);
+      font-size: clamp(1.17rem, 1.9vw, 1.42rem);
+      line-height: 1.43;
+    }
+
+    .urgency {
+      padding-block: 3.5rem 3.75rem;
+      background: #e6ebd9;
+    }
+
+    .urgency-content {
+      max-inline-size: 64rem;
+    }
+
+    .urgency h2 {
+      max-inline-size: 23ch;
+      margin: 0 0 1.7rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.15rem, 4.65vw, 3.85rem);
+      font-weight: 400;
+      line-height: 1.11;
+      letter-spacing: -.05em;
+    }
+
+    .urgency-options {
+      display: grid;
+      gap: 1.4rem;
+    }
+
+    .urgency-options article {
+      min-inline-size: 0;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid #aeb9a3;
+    }
+
+    .urgency h3 {
+      margin: 0 0 .45rem;
+      color: var(--forest);
+      font-size: clamp(1.13rem, 1.8vw, 1.38rem);
+      font-weight: 650;
+      line-height: 1.32;
+      letter-spacing: -.025em;
+    }
+
+    .urgency p {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .urgency-action {
+      margin-block-start: 1.85rem;
+      padding: 1.2rem 1.3rem 1.35rem;
+      background: var(--forest);
+    }
+
+    .urgency-action h3 {
+      color: var(--lime);
+    }
+
+    .urgency-action p {
+      max-inline-size: 72ch;
+      color: var(--paper);
+    }
+
+    .method {
+      padding-block: 3.75rem 4rem;
+    }
+
+    .method-intro {
+      display: grid;
+      gap: 1.15rem;
+      margin-block-end: 2rem;
+    }
+
+    .method-intro h2 {
+      max-inline-size: 19ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.35rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      overflow-wrap: break-word;
+    }
+
+    .method-flow {
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    .method-step {
+      display: grid;
+      gap: 1.25rem;
+      padding-block-start: 1.35rem;
+      border-block-start: 2px solid var(--forest);
+    }
+
+    .method-step h3 {
+      max-inline-size: 22ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.95rem, 3.4vw, 3.45rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -.05em;
+      overflow-wrap: break-word;
+    }
+
+    .method-copy {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .method-intro p,
+    .method-copy p,
+    .method-schedule {
+      max-inline-size: 63ch;
+      margin: 0;
+      color: var(--secondary);
+      font-size: clamp(1.05rem, 1.65vw, 1.2rem);
+      line-height: 1.52;
+    }
+
+    .method-schedule {
+      padding-inline-start: 1.25em;
+    }
+
+    .method-schedule li + li {
+      margin-block-start: .4rem;
+    }
+
+    .method-schedule li::marker {
+      color: var(--forest);
+    }
+
+    .method strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .support {
+      padding-block: 3.75rem 4rem;
+      background: #e6ebd9;
+    }
+
+    .support-layout {
+      display: grid;
+      gap: 1.8rem;
+    }
+
+    .support h2 {
+      max-inline-size: 15ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 5.25vw, 4.65rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -.055em;
+    }
+
+    .support-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .support-list li {
+      padding-block: 1.1rem 1.2rem;
+      border-block-start: 1px solid #aeb9a3;
+    }
+
+    .support-list li:last-child {
+      padding-block-end: 0;
+    }
+
+    .support-list h3 {
+      margin: 0 0 .45rem;
+      color: var(--forest);
+      font-size: clamp(1.15rem, 1.8vw, 1.38rem);
+      font-weight: 650;
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+
+    .support-list p {
+      max-inline-size: 62ch;
+      margin: 0;
+      color: var(--secondary);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .facilitator {
+      padding-block: 3.75rem 4rem;
+      border-block-end: 1px solid var(--line);
+      background: #f3ede2;
+    }
+
+    .facilitator-intro {
+      display: grid;
+      gap: 1rem;
+      margin-block-end: 1.75rem;
+    }
+
+    .facilitator h2 {
+      max-inline-size: 18ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.35rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    .facilitator p {
+      max-inline-size: 62ch;
+      margin: 0;
+      color: var(--secondary);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .facilitator-intro p {
+      font-size: clamp(1.13rem, 1.85vw, 1.35rem);
+    }
+
+    .facilitator-intro strong {
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .facilitator-details {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .facilitator-details article {
+      min-inline-size: 0;
+      padding-block-start: 1.1rem;
+      border-block-start: 1px solid #cfc7b8;
+    }
+
+    .facilitator-details h3 {
+      margin: 0 0 .55rem;
+      color: var(--forest);
+      font-size: clamp(1.15rem, 1.9vw, 1.4rem);
+      font-weight: 650;
+      line-height: 1.32;
+      letter-spacing: -.025em;
+    }
+
+    .faq {
+      padding-block: 3.75rem 4rem;
+    }
+
+    .faq-content {
+      max-inline-size: 54rem;
+    }
+
+    .faq h2 {
+      margin: 0 0 1.75rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.35rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    .faq-list {
+      border-block-end: 1px solid var(--line);
+    }
+
+    .faq details {
+      border-block-start: 1px solid var(--line);
+    }
+
+    .faq summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .9rem;
+      padding-block: 1.14rem;
+      list-style: none;
+      cursor: pointer;
+      color: var(--forest);
+      font-size: clamp(1.12rem, 1.85vw, 1.36rem);
+      font-weight: 650;
+      line-height: 1.4;
+      letter-spacing: -.02em;
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq summary::after {
+      flex: 0 0 1rem;
+      block-size: 1rem;
+      background:
+        linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+      content: "";
+    }
+
+    .faq details[open] summary::after {
+      background-size: 100% 1px, 0 0;
+    }
+
+    .faq summary:focus-visible {
+      outline: 3px solid #785000;
+      outline-offset: -2px;
+    }
+
+    .faq details p {
+      max-inline-size: 64ch;
+      margin: 0;
+      padding: 0 1.9rem 1.25rem 0;
+      color: var(--secondary);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .price {
+      padding-block: 3.75rem 4rem;
+      background: #e6ebd9;
+    }
+
+    .price-layout {
+      display: grid;
+      gap: 1.8rem;
+    }
+
+    .price-intro {
+      display: grid;
+      align-content: start;
+      gap: 1rem;
+    }
+
+    .price h2 {
+      max-inline-size: 16ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 5.6vw, 4.85rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    .price p,
+    .price ul {
+      max-inline-size: 65ch;
+      margin: 0;
+      color: var(--secondary);
+      font-size: clamp(1.05rem, 1.6vw, 1.16rem);
+      line-height: 1.55;
+    }
+
+    .price-intro p {
+      max-inline-size: 41ch;
+    }
+
+    .price-breakdown {
+      display: grid;
+      align-content: start;
+      gap: 1rem;
+      padding-block-start: 1.1rem;
+      border-block-start: 1px solid #aeb9a3;
+    }
+
+    .price h3 {
+      margin: 0;
+      color: var(--forest);
+      font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+      font-weight: 650;
+      letter-spacing: -.02em;
+    }
+
+    .price ul {
+      padding-inline-start: 1.25em;
+    }
+
+    .price li + li {
+      margin-block-start: .55rem;
+    }
+
+    .price li::marker,
+    .price strong {
+      color: var(--forest);
+    }
+
+    .price .price-summary {
+      padding-block-start: 1rem;
+      border-block-start: 1px solid #aeb9a3;
+    }
+
+    .final-cta {
+      padding-block: 3.75rem 4.25rem;
+      background: var(--forest);
+      color: var(--paper);
+    }
+
+    .final-cta-layout {
+      display: grid;
+      gap: 1.55rem;
+    }
+
+    .final-cta h2 {
+      max-inline-size: 15ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.05em;
+      overflow-wrap: break-word;
+    }
+
+    .final-cta-copy {
+      display: grid;
+      justify-items: start;
+      gap: 1.25rem;
+    }
+
+    .final-cta p {
+      max-inline-size: 58ch;
+      margin: 0;
+      color: #e6ebd9;
+      font-size: clamp(1.05rem, 1.7vw, 1.2rem);
+      line-height: 1.55;
+    }
+
+    .final-cta strong {
+      color: var(--paper);
+      font-weight: 700;
+    }
+
+    .final-cta .contact {
+      margin-block-start: .4rem;
+      border-color: var(--lime);
+      background: var(--lime);
+      color: var(--forest);
+    }
+
+    .final-cta .contact:hover {
+      border-color: #e3f59e;
+      background: #e3f59e;
+    }
+
+    .final-cta .contact:focus-visible {
+      outline-color: var(--paper);
+    }
+
+    @media (min-width: 50rem) {
+      .wrap {
+        width: min(100% - 5rem, 76rem);
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: clamp(2.5rem, 6vw, 6rem);
+        min-block-size: 35rem;
+        padding-block: 4.5rem;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 6.35vw, 5.55rem);
+      }
+
+      .project-diagram {
+        aspect-ratio: 1;
+      }
+
+      .description {
+        padding-block: 4.75rem 5.5rem;
+      }
+
+      .description-content {
+        margin-inline-start: clamp(0rem, 8vw, 8rem);
+      }
+
+      .stages {
+        padding-block: 4.75rem 5.5rem;
+      }
+
+      .outcomes {
+        padding-block: 4.75rem 5.5rem;
+      }
+
+      .recognition {
+        padding-block: 5.25rem 5.75rem;
+      }
+
+      .recognition h2 {
+        margin-block-end: 2.2rem;
+      }
+
+      .recognition-list li {
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr);
+        align-items: baseline;
+        gap: clamp(1.5rem, 3vw, 3rem);
+        padding-block: 1.35rem 1.55rem;
+      }
+
+      .delay-cost {
+        padding-block: 5.25rem 5.75rem;
+      }
+
+      .delay-check {
+        margin-block-start: 2.5rem;
+        padding: 1.55rem 1.8rem 1.7rem;
+      }
+
+      .leadership-time {
+        padding-block: 5.25rem 5.75rem;
+      }
+
+      .urgency {
+        padding-block: 4.25rem 4.75rem;
+      }
+
+      .urgency-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(1.75rem, 4vw, 3rem);
+      }
+
+      .urgency-action {
+        margin-block-start: 2.1rem;
+        padding: 1.45rem 1.65rem 1.6rem;
+      }
+
+      .method {
+        padding-block: 5.25rem 5.75rem;
+      }
+
+      .method-intro {
+        margin-block-end: 2.75rem;
+      }
+
+      .support {
+        padding-block: 5.25rem 5.75rem;
+      }
+
+      .facilitator {
+        padding-block: 5.25rem 5.75rem;
+      }
+
+      .faq {
+        padding-block: 5.25rem 5.75rem;
+      }
+
+      .faq h2 {
+        margin-block-end: 2.2rem;
+      }
+
+      .price {
+        padding-block: 5.25rem 5.75rem;
+      }
+
+      .final-cta {
+        padding-block: 5.25rem 6rem;
+      }
+    }
+
+    @media (min-width: 64rem) {
+      .stages {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.75rem, 3vw, 3.75rem);
+      }
+
+      .outcomes-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        align-items: start;
+        gap: clamp(2.5rem, 6vw, 6rem);
+      }
+
+      .delay-items {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.75rem, 3vw, 3.75rem);
+      }
+
+      .leadership-time-layout {
+        grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr);
+        align-items: start;
+        gap: clamp(2.5rem, 6vw, 6rem);
+      }
+
+      .method-step {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+        align-items: start;
+        gap: clamp(2.5rem, 6vw, 6rem);
+        padding-block-start: 1.95rem;
+      }
+
+      .support-layout {
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+        align-items: start;
+        gap: clamp(2.5rem, 6vw, 6rem);
+      }
+
+      .facilitator-intro {
+        grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+        align-items: end;
+        gap: clamp(2.5rem, 6vw, 6rem);
+        margin-block-end: 2.5rem;
+      }
+
+      .facilitator-details {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.75rem, 3vw, 3.75rem);
+      }
+
+      .price-layout {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr);
+        align-items: start;
+        gap: clamp(2.5rem, 6vw, 6rem);
+      }
+
+      .final-cta-layout {
+        grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
+        align-items: start;
+        gap: clamp(2.5rem, 6vw, 6rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p>Алексей Шаповалов</p>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="product-title">
+      <div class="hero-copy">
+        <h1 id="product-title">Квартальный практикум для руководителей</h1>
+        <p>Когда сроки снова сдвигаются и одни и те же вопросы возвращаются к вам, соберите руководителей блока на практикум.</p>
+        <a class="contact" href="https://t.me/shapovalov_vsegda">Обсудить практикум</a>
+      </div>
+      <div class="project-diagram" aria-hidden="true">
+        <span class="route-a"></span>
+        <span class="route-b"></span>
+        <span class="route-c"></span>
+        <span class="node node-a"></span>
+        <span class="node node-b"></span>
+        <span class="node node-c"></span>
+        <span class="node node-d"></span>
+        <span class="node node-e"></span>
+      </div>
+    </section>
+    <div class="description" id="description">
+      <div class="wrap">
+        <div class="description-content">
+          <p>Практикум помогает сдвинуть проекты, которые уже пытались наладить, а сроки всё равно переносятся.</p>
+          <p>Ваши руководители научатся сами выяснять, где застряла работа, и выбирать, что менять. Вы увидите, какие проекты продвинулись и где всё ещё нужно ваше решение.</p>
+          <p>За квартал каждый участник несколько раз сделает это на своём проекте: разберёт недавний случай, попробует одно изменение и проверит результат. Например, стали ли заявки проходить быстрее или реже возвращаться на доработку.</p>
+        </div>
+      </div>
+    </div>
+    <section class="stages wrap" aria-label="Этапы практикума">
+      <article class="stage">
+        <h2>Найти, где застрял проект</h2>
+        <p>Каждый руководитель разбирает недавний случай по шагам. Становится понятно, где теряется время и что мешает двигаться дальше. Например, заявки ждут недостающих данных ещё до согласования.</p>
+      </article>
+      <article class="stage">
+        <h2>Проверить одно изменение в работе</h2>
+        <p>Руководитель выбирает, что поменять, и пробует это на ближайших задачах. К сверке у него есть данные, по которым видно, помогло ли изменение.</p>
+      </article>
+      <article class="stage">
+        <h2>Решить, что делать дальше</h2>
+        <p>По каждому проекту вы видите, что попробовали, какой показатель изменился и где нужно ваше решение. Можно закрепить то, что сработало, дать команде время на ещё одну пробу или самому снять препятствие.</p>
+      </article>
+    </section>
+    <section class="outcomes" aria-labelledby="outcomes-title">
+      <div class="outcomes-layout wrap">
+        <h2 id="outcomes-title">Сдвиньте застрявшие проекты и научите руководителей справляться с задержками самостоятельно</h2>
+        <ul class="outcomes-list" role="list">
+          <li>
+            <h3>Понятно, где теряется время.</h3>
+            <p>По каждому проекту видно, на каком шаге остановилась работа и какое препятствие нужно убрать.</p>
+          </li>
+          <li>
+            <h3>Решения проверены в деле.</h3>
+            <p>Вы видите, какие изменения сократили сроки или число возвратов, а где стоит попробовать другой подход.</p>
+          </li>
+          <li>
+            <h3>У каждого проекта есть следующий шаг.</h3>
+            <p>Понятно, что команда закрепляет, что ещё проверяет и кто отвечает за продолжение.</p>
+          </li>
+          <li>
+            <h3>Вы знаете, где нужно подключиться лично.</h3>
+            <p>Например, согласовать новое правило с соседним отделом или дать руководителю полномочия принять решение.</p>
+          </li>
+          <li>
+            <h3>Команда может повторить этот способ самостоятельно.</h3>
+            <p>При следующей задержке руководители знают, как разобрать случай, выбрать изменение и проверить его.</p>
+          </li>
+          <li>
+            <h3>Спокойнее вести сверки.</h3>
+            <p>Вместо общего «проект буксует» вы слышите, что уже сделали, что получилось и какая помощь нужна.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="recognition" aria-labelledby="recognition-title">
+      <div class="recognition-content wrap">
+        <h2 id="recognition-title">Узнаёте себя?</h2>
+        <ul class="recognition-list" role="list">
+          <li>
+            <h3>Вы хотите, чтобы руководители сами разбирались с задержками.</h3>
+            <p>У каждого проекта есть ответственный. Если срок под угрозой, вы хотите услышать от него, где застряла работа, что он уже попробовал и какое решение ждёт от вас.</p>
+          </li>
+          <li>
+            <h3>На сверке снова переносят срок.</h3>
+            <p>Две недели назад договорились, кто что сделает. Сегодня один ждёт данные, другой — согласование, третий предлагает ещё раз собрать всех на встречу. Проект всё ещё стоит.</p>
+          </li>
+          <li>
+            <h3>Чтобы понять, где застряли, приходится опрашивать всех.</h3>
+            <p>Из отчёта видно, что срок сорван. Чтобы выяснить, почему, вы открываете переписку и звоните руководителям. У каждого своя часть истории. Собирать её воедино приходится вам.</p>
+          </li>
+          <li>
+            <h3>Раздражает снова лезть в детали.</h3>
+            <p>Вы уже передали проект, а за срок всё равно отвечаете перед своим начальником или клиентом. В какой-то момент ловите себя на мысли: «Проще снова решить самому». И снова откладываете свою работу.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="delay-cost" aria-labelledby="delay-cost-title">
+      <div class="wrap">
+        <h2 id="delay-cost-title">Во что вам обходится ещё месяц задержки?</h2>
+        <div class="delay-items">
+          <article>
+            <h3>Команда снова тратит время на ту же задачу</h3>
+            <p>На каждой сверке руководители возвращаются к одному вопросу. Кто-то заново собирает данные. Кто-то переделывает уже готовую работу. Эти часы уходят из плана, а проект всё ещё ждёт решения.</p>
+          </article>
+          <article>
+            <h3>Вслед за проектом сдвигаются другие сроки</h3>
+            <p>Пока ждёте согласование, соседняя команда не может начать свою часть работы. Запуск переносится, клиент дольше ждёт результат. Если от запуска зависит оплата, деньги тоже приходят позже.</p>
+          </article>
+          <article>
+            <h3>Задача, которую вы уже передали, снова попадает в ваш календарь</h3>
+            <p>Вы подключаетесь, потому что за срок отвечаете вы. Пока разбираетесь с задержкой, откладываете собственные задачи. Особенно выматывает, когда через месяц другой проект застревает по той же причине и снова ждёт вашего решения.</p>
+          </article>
+        </div>
+        <article class="delay-check">
+          <h3>Посчитайте, сколько стоит подождать ещё месяц</h3>
+          <p>Возьмите один проект. Сколько часов за последний месяц ушло на повторные встречи и переделки? Что пришлось отложить вам и команде? Какие сроки или платежи сдвинулись? Сравните эти потери со временем, которое команде понадобится, чтобы попробовать одно изменение. Так проще решить, стоит ли браться за задачу сейчас.</p>
+        </article>
+      </div>
+    </section>
+    <section class="leadership-time" aria-labelledby="leadership-time-title">
+      <div class="leadership-time-layout wrap">
+        <h2 id="leadership-time-title">Что происходит с вашими делами, пока вы разбираетесь с задержкой?</h2>
+        <div class="leadership-time-stories">
+          <article>
+            <h3>В календаре снова приходится освобождать место</h3>
+            <p>На сегодня у вас был разговор о ресурсах на следующий квартал. Но проект снова застрял, и нужно собрать руководителей. Разговор о ресурсах переносится. В конце недели вы всё ещё не решили, на что команда сможет рассчитывать.</p>
+          </article>
+          <article>
+            <h3>Ваших решений ждут и в других проектах</h3>
+            <p>Пока вы заняты одной задержкой, другие команды ждут, чтобы вы утвердили приоритет, согласовали бюджет или договорились с соседним подразделением. Одно срочное совещание может сдвинуть работу сразу нескольких команд.</p>
+          </article>
+          <article>
+            <h3>Даже свободное время уходит на проект</h3>
+            <p>Встреча закончилась, а вы всё ещё думаете, придёт ли ответ и успеют ли люди к сроку. Между своими делами проверяете сообщения. Когда через неделю задерживается другой проект, вы уже знаете, куда уйдёт ещё один вечер.</p>
+          </article>
+          <p class="leadership-time-question"><strong>В какой-то момент хочется понять: что должно измениться, чтобы я мог заниматься своими делами и быть спокойным за проекты команды?</strong></p>
+        </div>
+      </div>
+    </section>
+    <section class="urgency" aria-labelledby="urgency-title">
+      <div class="urgency-content wrap">
+        <h2 id="urgency-title">Почему стоит заняться задержками сейчас</h2>
+        <div class="urgency-options">
+          <article>
+            <h3>Вы сдвинули один проект. Через неделю к вам приходит другой</h3>
+            <p>Сегодня вы собрали людей и помогли согласовать закупку. Через неделю опять собираете руководителей — теперь из-за запуска. Каждый раз вам приходится выяснять, где остановилась работа, и помогать выбрать следующий шаг.</p>
+          </article>
+          <article>
+            <h3>Даже первый проект в плане может застрять по той же причине</h3>
+            <p>Вы можете поменять приоритеты, но если при каждой задержке команда ждёт вашего вмешательства, самые важные проекты тоже будут ждать вас. Чем больше таких проектов, тем меньше у вас времени на решения, которые можете принять только вы.</p>
+          </article>
+        </div>
+        <article class="urgency-action">
+          <h3>Начните с проекта, который уже важен</h3>
+          <p>Возьмите один застрявший проект и помогите руководителям самим разобраться, что мешает, попробовать изменение и проверить результат. <strong>Вы двигаете важную задачу сейчас. Команда осваивает способ, которым сможет воспользоваться при следующей задержке.</strong></p>
+        </article>
+      </div>
+    </section>
+    <section class="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <header class="method-intro">
+          <h2 id="method-title">Как проходит квартальный практикум</h2>
+          <p>Вы приносите <strong>одну важную бизнес-задачу на квартал</strong>. Например, сократить срок запуска новых клиентов. У каждого руководителя своя часть этой работы. За квартал команда трижды проходит один цикл: выясняет, что мешает, пробует изменение и смотрит, что получилось.</p>
+        </header>
+        <div class="method-flow">
+          <article class="method-step">
+            <h3>Поймём, с чем стоит работать</h3>
+            <div class="method-copy">
+              <p>Начнём с двух-трёх случаев из ваших проектов. Посмотрим, где теряется время, что руководители уже попробовали и где им нужно ваше решение. Если несколько человек спотыкаются на одном и том же шаге, выберем действие, которое им полезно отработать вместе. Сразу договоримся, по каким данным увидим сдвиг.</p>
+              <p><strong>Вы поймёте, где команда может продвинуться сама и где ей нужна ваша помощь.</strong></p>
+            </div>
+          </article>
+          <article class="method-step">
+            <h3>Подготовим людей и задачи</h3>
+            <div class="method-copy">
+              <p>Выберем участников и по одной задаче для каждого. Убедимся, что у руководителей есть время, полномочия и данные для пробы. Запишем, как работа идёт сейчас, чтобы потом было с чем сравнить.</p>
+              <p>Я веду встречи и помогаю разбирать результаты. Руководители пробуют изменения на своих проектах. Вы подключаетесь, когда нужны ваши полномочия.</p>
+              <p><strong>Каждый знает, что будет делать. Вы заранее видите, сколько времени выделить и где понадобится ваше участие.</strong></p>
+            </div>
+          </article>
+          <article class="method-step">
+            <h3>Разберём, попробуем и проверим</h3>
+            <div class="method-copy">
+              <p>Каждый месяц работаем по одному порядку:</p>
+              <ul class="method-schedule">
+                <li><strong>Первая неделя.</strong> Разбираем недавние случаи и выбираем, что изменить.</li>
+                <li><strong>Вторая и третья недели.</strong> Руководители пробуют изменения в работе и записывают, что происходит.</li>
+                <li><strong>Четвёртая неделя.</strong> Сверяем результаты и решаем, что оставить, что поправить и с чего начать следующий месяц.</li>
+              </ul>
+              <p>Например, после изменения заявки могут реже возвращаться на доработку. Это видно уже по итогам месяца, даже если общий срок запуска клиентов пока прежний. К третьему циклу руководители сами проводят разбор, а я даю обратную связь.</p>
+              <p><strong>Каждый месяц вы видите, что команда сделала и к чему это привело. На сверку руководители приходят с фактами и предложением о следующем шаге.</strong></p>
+            </div>
+          </article>
+          <article class="method-step">
+            <h3>Решим, что оставить в работе</h3>
+            <div class="method-copy">
+              <p>В конце квартала сравним общий показатель с исходным. В дашборде будет видно, что попробовали в каждом проекте, какой сдвиг зафиксировали и какие вопросы ещё требуют решения. Вместе определим, что закрепить и кто продолжит работу.</p>
+              <p><strong>Вы увидите, насколько продвинулась квартальная задача. Руководители смогут сами разобрать следующую задержку, а вы — подключиться там, где действительно нужно ваше решение.</strong></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="support" aria-labelledby="support-title">
+      <div class="support-layout wrap">
+        <h2 id="support-title">У вас есть на кого опереться</h2>
+        <ul class="support-list" role="list">
+          <li>
+            <h3>Руководители приходят со своими решениями</h3>
+            <p>На сверке руководитель показывает, где застрял проект, что он уже попробовал и какой шаг предлагает дальше. Вы понимаете, на чём основано его решение, и можете доверить ему продолжение.</p>
+          </li>
+          <li>
+            <h3>У вас есть время развивать подразделение</h3>
+            <p>Команда ведёт проекты, а вы можете заняться вопросами, от которых зависит работа всего подразделения. Выбрать, во что вложить ресурсы, договориться с коллегами, подготовить следующий запуск.</p>
+          </li>
+          <li>
+            <h3>Вы спокойны за проекты, даже когда заняты другим</h3>
+            <p>Вы можете на несколько дней переключиться на другую задачу. Если срок под угрозой, команда разберётся, что произошло, и выйдет к вам с конкретным вопросом, когда понадобятся ваши полномочия.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="facilitator" aria-labelledby="facilitator-title">
+      <div class="wrap">
+        <header class="facilitator-intro">
+          <h2 id="facilitator-title">Кто будет работать с вами</h2>
+          <p>Меня зовут <strong>Алексей Шаповалов</strong>. По образованию я инженер по автоматизации. Работал с руководителями из Альфа-Банка, Localrent и GOSOBLAKO.</p>
+        </header>
+        <div class="facilitator-details">
+          <article>
+            <h3>Помогаю понять, где остановилась работа</h3>
+            <p>Когда у двух отделов разные объяснения задержки, прошу показать один недавний случай. Вместе смотрим, что передали, какого решения ждали и кто мог его принять. Так руководители могут договориться, что изменить и кто это сделает.</p>
+          </article>
+          <article>
+            <h3>Проверяю результат по ходу работы</h3>
+            <p>В профессиональном спорте я занимался физической подготовкой спортсменов олимпийских сборных к Играм. Оттуда взял привычку регулярно смотреть, что меняется, и вовремя поправлять план. На практикуме так же работаем с проектами: пробуем изменение, сверяем данные и решаем, что делать дальше.</p>
+          </article>
+          <article>
+            <h3>Учу руководителей разбирать задержки самостоятельно</h3>
+            <p>Я выступал на площадках Университета Правительства Москвы и Корпорации МСП. На практикуме каждый руководитель учится на своём проекте. Сначала разбираем случай вместе. К третьему месяцу руководитель сам приносит разбор новой задержки и предлагает, что попробовать. Я даю обратную связь на его решение.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="faq-content wrap">
+        <h2 id="faq-title">Вопросы перед началом</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>У моих руководителей и так полные календари. Как найти время?</summary>
+            <p>Берём задачу, которой команда уже занимается. Если подходит, используем её обычные встречи для разбора и сверки. Между встречами руководители пробуют изменения на текущих проектах. До старта вы видите, сколько времени займёт практикум и какие встречи он заменит или добавит.</p>
+          </details>
+          <details>
+            <summary>Зачем приглашать вас, если мы можем разобраться сами?</summary>
+            <p>Вы можете провести разбор сами. Меня стоит подключить, если хотите поручить мне вести разборы, помогать команде с пробами и сверять результаты в течение квартала. На первом разговоре возьмём один ваш проект. Я покажу, как разбираю задержку, и вы сможете решить, подходит ли вам мой способ работы.</p>
+          </details>
+          <details>
+            <summary>А если всё зависит от другого подразделения?</summary>
+            <p>До пробы выясняем, что руководители могут изменить сами и с кем им нужно договориться. Если для запуска требуется ваше решение, заранее записываем, какое именно и к какому сроку. Пока идёт согласование, команда может выбрать шаг, который уже в её полномочиях.</p>
+          </details>
+          <details>
+            <summary>Как я пойму, что практикум дал результат?</summary>
+            <p>В начале записываем исходный показатель. Например, сколько времени обычно занимает согласование закупки. Каждый месяц смотрим в дашборде, что команда попробовала и как изменился показатель. В конце квартала берём новый случай и смотрим, может ли руководитель сам разобраться в задержке, предложить изменение и объяснить, как его проверит.</p>
+          </details>
+          <details>
+            <summary>Зачем на это целый квартал?</summary>
+            <p>В первый месяц команда проводит первую пробу и смотрит, что получилось. Во второй — поправляет решение или берётся за следующее препятствие. В третий руководители сами разбирают новый случай, а я даю обратную связь. К концу квартала вы видите, насколько продвинулся проект и как команда справляется со следующей задержкой.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="price" aria-labelledby="price-title">
+      <div class="price-layout wrap">
+        <header class="price-intro">
+          <h2 id="price-title">900 000 ₽ за квартал</h2>
+          <p>Работаем онлайн с командой до восьми руководителей над одной важной для подразделения задачей.</p>
+        </header>
+        <div class="price-breakdown">
+          <h3>Что входит в стоимость</h3>
+          <ul>
+            <li><strong>Подготовка.</strong> Выбираем участников, разбираем первые случаи и записываем в дашборд, как работа идёт сейчас.</li>
+            <li><strong>Три месячных цикла с еженедельными встречами.</strong> В первую неделю выясняем, что мешает, и выбираем изменение. Во вторую и третью руководители пробуют его в работе, а на встречах разбираем, что помогает и где нужна поддержка. На четвёртой неделе сверяем данные и решаем, что делать дальше.</li>
+            <li><strong>Итоги квартала.</strong> Сравниваем результат с исходными данными. Руководители сами разбирают новый случай, а я даю обратную связь.</li>
+          </ul>
+          <p class="price-summary"><strong>За что вы платите.</strong> За работу с командой над вашей задачей в течение квартала. Вы каждую неделю видите, где команда продвинулась и где нужно ваше решение. В конце квартала понимаете, что изменилось в работе и какую часть руководители уже могут вести самостоятельно.</p>
+        </div>
+      </div>
+    </section>
+    <section class="final-cta" aria-labelledby="final-cta-title">
+      <div class="final-cta-layout wrap">
+        <h2 id="final-cta-title">Обсудим, подойдёт ли практикум вашей команде</h2>
+        <div class="final-cta-copy">
+          <p>Напишите в Telegram об одном проекте, который застрял. Достаточно сказать, какого результата вы ждёте и что сейчас происходит.</p>
+          <p>На первом разговоре посмотрим, подходит ли задача для квартальной работы. Важно, чтобы результат был нужен вашему подразделению, несколько руководителей могли на него повлиять, а изменения можно было проверить на реальных случаях. <strong>Вы поймёте, есть ли смысл собирать команду на практикум и кого стоит позвать.</strong></p>
+          <a class="contact" href="https://t.me/shapovalov_vsegda">Обсудить задачу в Telegram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
