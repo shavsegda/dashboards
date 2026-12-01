@@ -322,6 +322,22 @@ body {
   text-wrap: pretty;
 }
 
+.section-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.section-art--question {
+  max-width: 24rem;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.section-art--meeting {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
 .work-explanation__details {
   align-self: center;
 }
@@ -561,9 +577,18 @@ body {
 }
 
 .closing__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
   width: 100%;
-  max-width: 48rem;
+  max-width: 82rem;
   margin-inline: auto;
+}
+
+.section-art--closing {
+  max-width: 30rem;
+  border: 1px solid #587564;
 }
 
 .closing h2 {
@@ -731,6 +756,11 @@ body {
 }
 
 @media (max-width: 56rem) {
+  .closing__content {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 42rem;
+  }
+
   .hero {
     max-width: 42rem;
     padding-inline: clamp(1.25rem, 5.8vw, 3rem);
