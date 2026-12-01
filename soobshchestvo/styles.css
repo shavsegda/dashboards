@@ -329,7 +329,7 @@ body {
   border-radius: 0.5rem;
 }
 
-.section-art--question {
+.section-art--below-title {
   max-width: 24rem;
   margin-top: clamp(1.25rem, 3vw, 2rem);
 }
