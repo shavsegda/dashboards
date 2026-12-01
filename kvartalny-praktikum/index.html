@@ -104,73 +104,6 @@
       outline-offset: 4px;
     }
 
-    .project-diagram {
-      position: relative;
-      min-inline-size: 0;
-      aspect-ratio: 1.6;
-      overflow: hidden;
-      isolation: isolate;
-      background:
-        repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), #fff1 calc(12.5% - 1px) 12.5%),
-        repeating-linear-gradient(0deg, transparent 0 calc(12.5% - 1px), #fff1 calc(12.5% - 1px) 12.5%),
-        var(--forest);
-    }
-
-    .project-diagram span {
-      position: absolute;
-      display: block;
-      border-color: var(--lime);
-      border-style: solid;
-    }
-
-    .project-diagram .route-a {
-      inset: 24% 26% 50% 12%;
-      border-width: 1px 1px 0 0;
-      opacity: .7;
-    }
-
-    .project-diagram .route-b {
-      inset: 50% 12% 24% 48%;
-      border-width: 1px 0 0 1px;
-      opacity: .7;
-    }
-
-    .project-diagram .route-c {
-      inset: 50% 12% auto;
-      border-width: 1px 0 0;
-    }
-
-    .project-diagram .node {
-      inline-size: clamp(.55rem, 1.3vw, 1rem);
-      aspect-ratio: 1;
-      border-width: 1px;
-      border-radius: 50%;
-      background: var(--forest);
-      transform: translate(-50%, -50%);
-    }
-
-    .project-diagram .node-a {
-      inset: 24% auto auto 12%;
-    }
-
-    .project-diagram .node-b {
-      inset: 50% auto auto 12%;
-    }
-
-    .project-diagram .node-c {
-      inset: 50% auto auto 48%;
-      background: var(--lime);
-    }
-
-    .project-diagram .node-d {
-      inset: 50% auto auto 74%;
-      background: var(--lime);
-    }
-
-    .project-diagram .node-e {
-      inset: 76% auto auto 88%;
-    }
-
     .description {
       padding-block: 3rem 3.8rem;
       background: #e6ebd9;
@@ -897,10 +830,6 @@
         font-size: clamp(3rem, 5.4vw, 4.85rem);
       }
 
-      .project-diagram {
-        aspect-ratio: 1;
-      }
-
       .description {
         padding-block: 4.75rem 5.5rem;
       }
@@ -1053,6 +982,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="visuals.css">
 </head>
 <body>
   <header class="masthead">
@@ -1067,43 +997,75 @@
         <p>Квартальный практикум для руководителей подразделения. Команда проверит изменения на одной важной задаче. К концу квартала руководители сами разберут новую задержку и предложат, что изменить.</p>
         <a class="contact" href="https://t.me/shapovalov_vsegda">Обсудить практикум</a>
       </div>
-      <div class="project-diagram" aria-hidden="true">
-        <span class="route-a"></span>
-        <span class="route-b"></span>
-        <span class="route-c"></span>
-        <span class="node node-a"></span>
-        <span class="node node-b"></span>
-        <span class="node node-c"></span>
-        <span class="node node-d"></span>
-        <span class="node node-e"></span>
-      </div>
+      <figure class="site-illustration dashboard-visual">
+        <figcaption class="visual-caption">Пример записи в дашборде</figcaption>
+        <div class="dashboard-title">Согласование закупки</div>
+        <dl>
+          <div>
+            <dt>Где застряло</dt>
+            <dd>Заявка ждёт недостающих данных</dd>
+          </div>
+          <div>
+            <dt>Что пробуем</dt>
+            <dd>В первом письме указываем сумму, срок и вариант решения</dd>
+          </div>
+          <div>
+            <dt>Когда сверка</dt>
+            <dd>В конце месяца</dd>
+          </div>
+        </dl>
+      </figure>
     </section>
     <div class="description" id="description">
-      <div class="wrap">
+      <div class="description-layout wrap">
         <div class="description-content">
           <p>Практикум помогает сдвинуть проекты, которые уже пытались наладить, а сроки всё равно переносятся.</p>
           <p>Ваши руководители научатся сами выяснять, где застряла работа, и выбирать, что менять. Вы увидите, какие проекты продвинулись и где всё ещё нужно ваше решение.</p>
           <p>За квартал каждый участник несколько раз сделает это на своём проекте: разберёт недавний случай, попробует одно изменение и проверит результат. Например, стали ли заявки проходить быстрее или реже возвращаться на доработку.</p>
         </div>
+        <figure class="site-illustration logic-visual" aria-label="Последовательность работы за квартал">
+          <ol role="list">
+            <li>Одна задача</li>
+            <li>Три цикла</li>
+            <li>Самостоятельный разбор</li>
+          </ol>
+        </figure>
       </div>
     </div>
     <section class="stages wrap" aria-label="Этапы практикума">
       <article class="stage">
+        <figure class="site-illustration stage-signal signal-find" aria-hidden="true">
+          <span></span><i></i>
+        </figure>
         <h2>Найти, где застрял проект</h2>
         <p>Каждый руководитель разбирает недавний случай по шагам. Становится понятно, где теряется время и что мешает двигаться дальше. Например, заявки ждут недостающих данных ещё до согласования.</p>
       </article>
       <article class="stage">
+        <figure class="site-illustration stage-signal signal-trial" aria-hidden="true">
+          <span></span><i></i><span></span>
+        </figure>
         <h2>Проверить одно изменение в работе</h2>
         <p>Руководитель выбирает, что поменять, и пробует это на ближайших задачах. К сверке у него есть данные, по которым видно, помогло ли изменение.</p>
       </article>
       <article class="stage">
+        <figure class="site-illustration stage-signal signal-decision" aria-hidden="true">
+          <span></span><i></i><span></span>
+        </figure>
         <h2>Решить, что делать дальше</h2>
         <p>По каждому проекту вы видите, что попробовали, какой показатель изменился и где нужно ваше решение. Можно закрепить то, что сработало, дать команде время на ещё одну пробу или самому снять препятствие.</p>
       </article>
     </section>
     <section class="outcomes" aria-labelledby="outcomes-title">
       <div class="outcomes-layout wrap">
-        <h2 id="outcomes-title">Сдвиньте застрявшие проекты и научите руководителей справляться с задержками самостоятельно</h2>
+        <div class="outcomes-lead">
+          <h2 id="outcomes-title">Сдвиньте застрявшие проекты и научите руководителей справляться с задержками самостоятельно</h2>
+          <figure class="site-illustration outcome-visual" aria-label="Два результата практикума">
+            <ul role="list">
+              <li>Сдвиг в проекте</li>
+              <li>Самостоятельный разбор</li>
+            </ul>
+          </figure>
+        </div>
         <ul class="outcomes-list" role="list">
           <li>
             <h3>Понятно, где теряется время.</h3>
@@ -1135,6 +1097,9 @@
     <section class="recognition" aria-labelledby="recognition-title">
       <div class="recognition-content wrap">
         <h2 id="recognition-title">Узнаёте себя?</h2>
+        <figure class="site-illustration scene-visual recognition-visual">
+          <img src="assets/recognition.webp" alt="Руководители на встрече разбирают рабочие документы" width="960" height="720" loading="lazy" decoding="async">
+        </figure>
         <ul class="recognition-list" role="list">
           <li>
             <h3>Вы хотите, чтобы руководители сами разбирались с задержками.</h3>
@@ -1158,6 +1123,13 @@
     <section class="delay-cost" aria-labelledby="delay-cost-title">
       <div class="wrap">
         <h2 id="delay-cost-title">Во что вам обходится ещё месяц задержки?</h2>
+        <figure class="site-illustration chain-visual" aria-label="От переделки до задержки для клиента">
+          <ol role="list">
+            <li>Переделка</li>
+            <li>Срок</li>
+            <li>Клиент</li>
+          </ol>
+        </figure>
         <div class="delay-items">
           <article>
             <h3>Команда снова тратит время на ту же задачу</h3>
@@ -1180,7 +1152,12 @@
     </section>
     <section class="leadership-time" aria-labelledby="leadership-time-title">
       <div class="leadership-time-layout wrap">
-        <h2 id="leadership-time-title">Что происходит с вашими делами, пока вы разбираетесь с задержкой?</h2>
+        <div class="leadership-time-lead">
+          <h2 id="leadership-time-title">Что происходит с вашими делами, пока вы разбираетесь с задержкой?</h2>
+          <figure class="site-illustration scene-visual leadership-time-visual">
+            <img src="assets/leadership-time.webp" alt="Руководительница прерывает работу с календарём, чтобы ответить на звонок" width="960" height="720" loading="lazy" decoding="async">
+          </figure>
+        </div>
         <div class="leadership-time-stories">
           <article>
             <h3>В календаре снова приходится освобождать место</h3>
@@ -1201,6 +1178,13 @@
     <section class="urgency" aria-labelledby="urgency-title">
       <div class="urgency-content wrap">
         <h2 id="urgency-title">Почему стоит заняться задержками сейчас</h2>
+        <figure class="site-illustration return-visual" aria-label="Два застрявших проекта требуют решения одного руководителя">
+          <div class="return-inputs">
+            <span>Закупка</span>
+            <span>Запуск</span>
+          </div>
+          <span class="return-output">Задачи возвращаются к руководителю</span>
+        </figure>
         <div class="urgency-options">
           <article>
             <h3>Вы сдвинули один проект. Через неделю к вам приходит другой</h3>
@@ -1222,6 +1206,14 @@
         <header class="method-intro">
           <h2 id="method-title">Как проходит квартальный практикум</h2>
           <p>Вы приносите <strong>одну важную бизнес-задачу на квартал</strong>. Например, сократить срок запуска новых клиентов. У каждого руководителя своя часть этой работы. За квартал команда трижды проходит один цикл: выясняет, что мешает, пробует изменение и смотрит, что получилось.</p>
+          <figure class="site-illustration month-visual">
+            <figcaption class="visual-caption">Каждый месяц квартала</figcaption>
+            <ol role="list">
+              <li><span>Неделя 1</span><strong>Разбор</strong></li>
+              <li><span>Недели 2–3</span><strong>Проба</strong></li>
+              <li><span>Неделя 4</span><strong>Сверка</strong></li>
+            </ol>
+          </figure>
         </header>
         <div class="method-flow">
           <article class="method-step">
@@ -1264,7 +1256,12 @@
     </section>
     <section class="support" aria-labelledby="support-title">
       <div class="support-layout wrap">
-        <h2 id="support-title">У вас есть на кого опереться</h2>
+        <div class="support-lead">
+          <h2 id="support-title">У вас есть на кого опереться</h2>
+          <figure class="site-illustration scene-visual support-visual">
+            <img src="assets/support.webp" alt="Руководитель показывает коллегам своё предложение по проекту" width="960" height="720" loading="lazy" decoding="async">
+          </figure>
+        </div>
         <ul class="support-list" role="list">
           <li>
             <h3>Руководители приходят со своими решениями</h3>
@@ -1286,6 +1283,9 @@
         <header class="facilitator-intro">
           <h2 id="facilitator-title">Кто будет работать с вами</h2>
           <p>Меня зовут <strong>Алексей Шаповалов</strong>. По образованию я инженер по автоматизации. Работал с руководителями из Альфа-Банка, Localrent и GOSOBLAKO.</p>
+          <figure class="site-illustration scene-visual facilitator-visual">
+            <img src="assets/facilitator.webp" alt="Рабочий стол с альбомом схем, карандашом, секундомером и тетрадью" width="960" height="720" loading="lazy" decoding="async">
+          </figure>
         </header>
         <div class="facilitator-details">
           <article>
@@ -1306,6 +1306,13 @@
     <section class="faq" aria-labelledby="faq-title">
       <div class="faq-content wrap">
         <h2 id="faq-title">Вопросы перед началом</h2>
+        <figure class="site-illustration faq-visual" aria-label="Темы вопросов">
+          <ul role="list">
+            <li><span class="faq-clock" aria-hidden="true"></span>Время</li>
+            <li><span class="faq-authority" aria-hidden="true"></span>Полномочия</li>
+            <li><span class="faq-check" aria-hidden="true"></span>Результат</li>
+          </ul>
+        </figure>
         <div class="faq-list">
           <details open>
             <summary>У моих руководителей и так полные календари. Как найти время?</summary>
@@ -1335,6 +1342,13 @@
         <header class="price-intro">
           <h2 id="price-title">900 000 ₽ за квартал</h2>
           <p>Работаем онлайн с командой до восьми руководителей над одной важной для подразделения задачей.</p>
+          <figure class="site-illustration price-visual" aria-label="Три месяца в составе квартала">
+            <ol role="list">
+              <li>Первый месяц</li>
+              <li>Второй месяц</li>
+              <li>Третий месяц</li>
+            </ol>
+          </figure>
         </header>
         <div class="price-breakdown">
           <h3>Что входит в стоимость</h3>
@@ -1353,6 +1367,10 @@
         <div class="final-cta-copy">
           <p>Напишите в Telegram об одном проекте, который застрял. Достаточно сказать, какого результата вы ждёте и что сейчас происходит.</p>
           <p>На первом разговоре посмотрим, подходит ли задача для квартальной работы. Важно, чтобы результат был нужен вашему подразделению, несколько руководителей могли на него повлиять, а изменения можно было проверить на реальных случаях. <strong>Вы поймёте, есть ли смысл собирать команду на практикум и кого стоит позвать.</strong></p>
+          <figure class="site-illustration message-visual">
+            <figcaption class="visual-caption">Пример сообщения</figcaption>
+            <blockquote>Застряло согласование закупки. Хотим сократить время до ответа, но заявки возвращаются на доработку.</blockquote>
+          </figure>
           <a class="contact" href="https://t.me/shapovalov_vsegda">Обсудить задачу в Telegram</a>
         </div>
       </div>
