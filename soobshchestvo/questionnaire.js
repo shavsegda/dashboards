@@ -68,6 +68,7 @@ function initializeIntake(intakeForm) {
       draft.value = formatAnswers(new FormData(intakeForm));
       status.textContent = '';
       review.hidden = false;
+      document.dispatchEvent(new Event('smysl:intake-ready'));
       draft.focus();
     }
   });
