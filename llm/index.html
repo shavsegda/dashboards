@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102823">
+  <title>ИИ-коуч для важных решений</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #102823;
+      color: #f4f5eb;
+      font-family: system-ui, sans-serif;
+    }
+
+    *,
+    *::before {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    .hero {
+      display: grid;
+      align-content: center;
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+      width: min(100%, 85rem);
+      min-height: 100vh;
+      min-height: 100svh;
+      margin-inline: auto;
+      padding: clamp(3rem, 9vw, 8rem) clamp(1.25rem, 7vw, 6.5rem);
+    }
+
+    .hero__category,
+    .hero__title,
+    .hero__description {
+      margin: 0;
+    }
+
+    .hero__category {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #bce5c6;
+      font-size: 0.9375rem;
+      font-weight: 550;
+      line-height: 1.5;
+    }
+
+    .hero__category::before {
+      width: 1.75rem;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    .hero__title {
+      max-width: 22ch;
+      overflow-wrap: anywhere;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.25rem, 6.1vw, 5.75rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.047em;
+      text-wrap: balance;
+    }
+
+    .hero__description {
+      max-width: 46ch;
+      color: #d4e3d8;
+      font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    .decision-method {
+      color-scheme: light;
+      background: #e8efe7;
+      color: #102823;
+    }
+
+    .decision-method__content {
+      display: grid;
+      gap: clamp(2rem, 5vw, 4rem);
+      width: min(100%, 85rem);
+      margin-inline: auto;
+      padding: clamp(3rem, 8vw, 7.5rem) clamp(1.25rem, 7vw, 6.5rem);
+    }
+
+    .decision-method__header {
+      display: grid;
+      gap: 1.125rem;
+    }
+
+    .decision-method__title,
+    .decision-method__intro,
+    .decision-method__step h3,
+    .decision-method__step p,
+    .decision-method__result {
+      margin: 0;
+    }
+
+    .decision-method__title {
+      max-width: 24ch;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+
+    .decision-method__intro {
+      max-width: 55ch;
+      color: #34534a;
+      font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+      line-height: 1.55;
+    }
+
+    .decision-method__steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 5vw, 4.5rem);
+    }
+
+    .decision-method__step {
+      padding-block: clamp(1.125rem, 2.4vw, 1.75rem);
+      border-top: 1px solid #a4b9aa;
+    }
+
+    .decision-method__step h3 {
+      font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
+      font-weight: 650;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .decision-method__step p {
+      max-width: 46ch;
+      margin-top: 0.625rem;
+      color: #34534a;
+      font-size: clamp(1rem, 1.15vw, 1.125rem);
+      line-height: 1.6;
+    }
+
+    .decision-method__result {
+      max-width: 52ch;
+      padding-inline-start: 1rem;
+      border-inline-start: 2px solid #47745b;
+      font-size: clamp(1.125rem, 2vw, 1.5rem);
+      font-weight: 600;
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+
+    .decision-steps {
+      background: #15332b;
+      color: #f4f5eb;
+    }
+
+    .decision-steps__content {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: clamp(2rem, 7vw, 7rem);
+      width: min(100%, 85rem);
+      margin-inline: auto;
+      padding: clamp(3rem, 8vw, 7.5rem) clamp(1.25rem, 7vw, 6.5rem);
+    }
+
+    .decision-steps__title,
+    .decision-steps__list,
+    .decision-steps__list h3,
+    .decision-steps__list p {
+      margin: 0;
+    }
+
+    .decision-steps__title {
+      max-width: 14ch;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+
+    .decision-steps__list {
+      padding-inline-start: 2.25rem;
+    }
+
+    .decision-steps__list li {
+      padding-block: 1.125rem;
+      border-top: 1px solid #557466;
+    }
+
+    .decision-steps__list li::marker {
+      color: #bce5c6;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .decision-steps__list h3 {
+      font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    .decision-steps__list p {
+      max-width: 48ch;
+      margin-top: 0.625rem;
+      color: #d4e3d8;
+      font-size: clamp(1rem, 1.2vw, 1.125rem);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 48rem) {
+      .decision-steps__content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 40rem) {
+      .decision-method__steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .decision-outcomes {
+      color-scheme: light;
+      background: #f1f5ed;
+      color: #102823;
+    }
+
+    .decision-outcomes__content {
+      display: grid;
+      gap: clamp(2rem, 5vw, 4rem);
+      width: min(100%, 85rem);
+      margin-inline: auto;
+      padding: clamp(3rem, 8vw, 7.5rem) clamp(1.25rem, 7vw, 6.5rem);
+    }
+
+    .decision-outcomes__title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+
+    .decision-outcomes__list {
+      column-count: 2;
+      column-gap: clamp(3rem, 7vw, 7rem);
+      margin: 0;
+      padding-inline-start: 2.25rem;
+      font-size: clamp(1rem, 1.4vw, 1.25rem);
+      line-height: 1.5;
+    }
+
+    .decision-outcomes__list li {
+      padding: 0.875rem 0 0.875rem 0.375rem;
+      border-top: 1px solid #a4b9aa;
+      break-inside: avoid;
+      text-wrap: pretty;
+    }
+
+    .decision-outcomes__list li::marker {
+      color: #34534a;
+      font-variant-numeric: tabular-nums;
+      font-weight: 650;
+    }
+
+    @media (max-width: 48rem) {
+      .decision-outcomes__list {
+        column-count: 1;
+      }
+    }
+
+    .decision-situations {
+      background: #203d34;
+      color: #f4f5eb;
+    }
+
+    .decision-situations__content {
+      display: grid;
+      gap: clamp(2rem, 5vw, 4rem);
+      width: min(100%, 85rem);
+      margin-inline: auto;
+      padding: clamp(3rem, 8vw, 7.5rem) clamp(1.25rem, 7vw, 6.5rem);
+    }
+
+    .decision-situations__title,
+    .decision-situations__item h3,
+    .decision-situations__item p {
+      margin: 0;
+    }
+
+    .decision-situations__title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+
+    .decision-situations__item {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: clamp(0.625rem, 3vw, 3rem);
+      align-items: start;
+      padding-block: clamp(1.25rem, 2.75vw, 2rem);
+      border-top: 1px solid #557466;
+    }
+
+    .decision-situations__item h3 {
+      max-width: 28ch;
+      font-size: clamp(1.125rem, 1.75vw, 1.5rem);
+      font-weight: 650;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+
+    .decision-situations__item p {
+      max-width: 52ch;
+      color: #d4e3d8;
+      font-size: clamp(1rem, 1.25vw, 1.125rem);
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    @media (max-width: 48rem) {
+      .decision-situations__item {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <p class="hero__category">ИИ-коуч для важных решений</p>
+      <h1 class="hero__title" id="headline">Быстро разобраться в происходящем и решить, что делать дальше.</h1>
+      <p class="hero__description">За один разговор вы сможете заметить то, что упустили, и выбрать следующий шаг. Если для решения пока не хватает информации, поймёте, какой факт проверить первым.</p>
+    </section>
+
+    <section class="decision-method" aria-labelledby="decision-method-title">
+      <div class="decision-method__content">
+        <header class="decision-method__header">
+          <h2 class="decision-method__title" id="decision-method-title">Поймите, на что опереться при выборе</h2>
+          <p class="decision-method__intro">Коуч задаёт вопросы по одному. Ваши ответы помогают ему выбрать, что спросить дальше.</p>
+        </header>
+
+        <div class="decision-method__steps">
+          <div class="decision-method__step">
+            <h3>Разбор ситуации.</h3>
+            <p>Отделяете факты от догадок и замечаете, какое обстоятельство может изменить выбор.</p>
+          </div>
+          <div class="decision-method__step">
+            <h3>Психологическое консультирование.</h3>
+            <p>Разбираетесь, что вас задело и что вы хотите сохранить. Так понятнее, на какие условия вы готовы согласиться.</p>
+          </div>
+          <div class="decision-method__step">
+            <h3>Коучинг.</h3>
+            <p>Сравниваете варианты по тому, что важно именно вам, и выбираете шаг, который зависит от вас.</p>
+          </div>
+          <div class="decision-method__step">
+            <h3>Сопровождение изменений.</h3>
+            <p>После первого шага можете вернуться, рассказать, что получилось, и решить, продолжать ли или менять план.</p>
+          </div>
+        </div>
+
+        <p class="decision-method__result">К концу разговора вы понимаете, что сделать первым. Если для решения пока мало информации, знаете, какой факт проверить.</p>
+      </div>
+    </section>
+
+    <section class="decision-steps" aria-labelledby="decision-steps-title">
+      <div class="decision-steps__content">
+        <h2 class="decision-steps__title" id="decision-steps-title">Три шага к решению</h2>
+        <ol class="decision-steps__list">
+          <li>
+            <h3>Понять, что нужно решить.</h3>
+            <p>У вас есть один конкретный вопрос и срок, к которому нужен ответ.</p>
+          </li>
+          <li>
+            <h3>Сравнить варианты.</h3>
+            <p>Вы видите, что даёт каждый вариант, чем придётся поступиться и какой факт может изменить выбор.</p>
+          </li>
+          <li>
+            <h3>Выбрать первое действие.</h3>
+            <p>Вы знаете, что сделать сегодня, чтобы начать выполнять решение или получить недостающий ответ.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="decision-outcomes" aria-labelledby="decision-outcomes-title">
+      <div class="decision-outcomes__content">
+        <h2 class="decision-outcomes__title" id="decision-outcomes-title">Что вы получите</h2>
+        <ol class="decision-outcomes__list">
+          <li>Поймёте, какой вопрос нужно решить сейчас и что может подождать.</li>
+          <li>Определите, какая помощь вам нужна и к кому за ней обратиться.</li>
+          <li>Разберётесь, что произошло, что вас задело и о чём вы пока только догадываетесь.</li>
+          <li>Поймёте, что хотите сохранить и чем готовы поступиться.</li>
+          <li>Найдёте варианты, которые раньше не рассматривали. Например, можно попросить другой срок или сначала попробовать новые условия.</li>
+          <li>Будете знать, что и у кого спросить, прежде чем решать.</li>
+          <li>Увидите, что даст каждый вариант и чем вы рискуете.</li>
+          <li>Сможете сказать, что выбираете и почему. Если решать пока рано, будете знать, когда вернуться к вопросу.</li>
+          <li>Выберете одно действие, которое можете сделать сегодня.</li>
+          <li>После первого шага посмотрите, что получилось, и решите, продолжать ли или менять план.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="decision-situations" aria-labelledby="decision-situations-title">
+      <div class="decision-situations__content">
+        <h2 class="decision-situations__title" id="decision-situations-title">Узнаёте себя?</h2>
+        <div>
+          <div class="decision-situations__item">
+            <h3>Решение нужно принять скоро</h3>
+            <p>Обстоятельства изменились, и прежний план больше не подходит. От вашего выбора многое зависит, а времени разобраться осталось мало.</p>
+          </div>
+          <div class="decision-situations__item">
+            <h3>Вы снова возвращаетесь к тем же мыслям</h3>
+            <p>Вы уже взвесили доводы и несколько раз меняли мнение. Каждый вариант выглядит разумным, пока не подумаете о том, чем придётся поступиться.</p>
+          </div>
+          <div class="decision-situations__item">
+            <h3>Страшно ошибиться</h3>
+            <p>Вам важно сохранить то, что дорого, и не упустить возможность. От постоянных сомнений вы устали, а приближающийся срок мешает спокойно подумать.</p>
+          </div>
+          <div class="decision-situations__item">
+            <h3>Хочется понять, как поступить</h3>
+            <p>Вы хотите разобраться, от чего действительно зависит выбор. Понять, что для вас важно, что ещё нужно выяснить и какой шаг можно сделать уже сейчас.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
