@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#122d28">
+    <meta name="description" content="«Смысл» — небольшая постоянная группа. В неё приходят, когда в жизни что-то меняется и хочется с кем-то подумать, что делать дальше.">
+    <title>Смысл — небольшая постоянная группа</title>
+    <link rel="canonical" href="https://shapovalov-aleksey.ru/smysl1/">
+    <style>
+      :root {
+        color-scheme: dark;
+        background: #122d28;
+        color: #f4f6ec;
+        font-family: system-ui, sans-serif;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      body, figure {
+        margin: 0;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+        align-items: center;
+        align-content: center;
+        gap: clamp(2rem, 5vw, 5.5rem);
+        max-width: 84rem;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin-inline: auto;
+        padding: clamp(1.25rem, 5vw, 5rem);
+      }
+
+      h1 {
+        margin: 0 0 clamp(1.4rem, 2.8vw, 2.1rem);
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: clamp(2.25rem, 4.65vw, 4rem);
+        font-weight: 400;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+
+      h1 span {
+        color: #c4e9c7;
+      }
+
+      p {
+        max-width: 53ch;
+        margin: 0;
+        color: #d8e3d8;
+        font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+        line-height: 1.62;
+      }
+
+      p + p {
+        margin-top: 1rem;
+      }
+
+      .hero__art {
+        width: 100%;
+        max-width: 28rem;
+        justify-self: center;
+        overflow: hidden;
+        border: 1px solid #587564;
+        border-radius: 0.6rem;
+        background: #224637;
+      }
+
+      .hero__art img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      @media (max-width: 47rem) {
+        .hero {
+          grid-template-columns: 1fr;
+          align-content: start;
+          padding-block: clamp(2.5rem, 9vw, 4rem) 2rem;
+        }
+
+        h1 {
+          text-wrap: pretty;
+        }
+
+        .hero__art {
+          justify-self: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="hero">
+      <div class="hero__text">
+        <h1><span>«Смысл»</span> — небольшая постоянная группа.</h1>
+        <p>В неё приходят, когда в жизни что-то меняется и хочется с кем-то подумать, что делать дальше. Здесь можно открыто рассказать о своей ситуации и услышать людей, чей опыт поможет взглянуть на неё по-другому.</p>
+        <p>Когда ты что-то попробуешь или появятся новые обстоятельства, можно вернуться к тем же людям и продолжить разговор. Так проще понять, чего ты теперь хочешь, выбрать следующий шаг и начать устраивать жизнь по-своему.</p>
+      </div>
+      <figure class="hero__art">
+        <img src="new-circle.webp" width="1122" height="1402" alt="" fetchpriority="high">
+      </figure>
+    </main>
+  </body>
+</html>
