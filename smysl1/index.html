@@ -78,6 +78,40 @@
         height: auto;
       }
 
+      .question-screen {
+        display: grid;
+        align-items: center;
+        min-height: min(42rem, 100svh);
+        color-scheme: light;
+        background: #e0ebdd;
+        color: #122d28;
+      }
+
+      .question-screen__content {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: start;
+        gap: clamp(2rem, 5vw, 5.5rem);
+        width: min(100%, 84rem);
+        margin-inline: auto;
+        padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 5vw, 5rem);
+      }
+
+      .question-screen h2 {
+        max-width: 16ch;
+        margin: 0;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: clamp(2.1rem, 4vw, 3.65rem);
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: -0.035em;
+        text-wrap: pretty;
+      }
+
+      .question-screen p {
+        color: #233d35;
+      }
+
       @media (max-width: 47rem) {
         .hero {
           grid-template-columns: 1fr;
@@ -92,19 +126,35 @@
         .hero__art {
           justify-self: start;
         }
+
+        .question-screen__content {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
       }
     </style>
   </head>
   <body>
-    <main class="hero">
-      <div class="hero__text">
-        <h1><span>«Смысл»</span> — небольшая постоянная группа.</h1>
-        <p>В неё приходят, когда в жизни что-то меняется и хочется с кем-то подумать, что делать дальше. Здесь можно открыто рассказать о своей ситуации и услышать людей, чей опыт поможет взглянуть на неё по-другому.</p>
-        <p>Когда ты что-то попробуешь или появятся новые обстоятельства, можно вернуться к тем же людям и продолжить разговор. Так проще понять, чего ты теперь хочешь, выбрать следующий шаг и начать устраивать жизнь по-своему.</p>
-      </div>
-      <figure class="hero__art">
-        <img src="new-circle.webp" width="1122" height="1402" alt="" fetchpriority="high">
-      </figure>
+    <main>
+      <header class="hero">
+        <div class="hero__text">
+          <h1><span>«Смысл»</span> — небольшая постоянная группа.</h1>
+          <p>В неё приходят, когда в жизни что-то меняется и хочется с кем-то подумать, что делать дальше. Здесь можно открыто рассказать о своей ситуации и услышать людей, чей опыт поможет взглянуть на неё по-другому.</p>
+          <p>Когда ты что-то попробуешь или появятся новые обстоятельства, можно вернуться к тем же людям и продолжить разговор. Так проще понять, чего ты теперь хочешь, выбрать следующий шаг и начать устраивать жизнь по-своему.</p>
+        </div>
+        <figure class="hero__art">
+          <img src="new-circle.webp" width="1122" height="1402" alt="" fetchpriority="high">
+        </figure>
+      </header>
+      <section class="question-screen" id="open-question" aria-labelledby="open-question-title">
+        <div class="question-screen__content">
+          <h2 id="open-question-title">Какой вопрос всё ещё хочется обсудить?</h2>
+          <div>
+            <p>Вспомни последний разговор о том, что меняется в твоей жизни. Что тебе стало понятнее? Какой вопрос всё ещё возвращается?</p>
+            <p>На знакомстве ведущий выслушает тебя, задаст пару уточняющих вопросов и поможет одной фразой назвать то, что тебя занимает. С этой фразой можно прийти на встречу «Смысла», чтобы другие сразу поняли, о чём тебе важно поговорить.</p>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>
