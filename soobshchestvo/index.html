@@ -35,6 +35,12 @@
         .recognition__content--arrival { grid-template-columns: minmax(0, 1fr); }
       }
     </style>
+    <style id="smysl-questions-screen">
+      .recognition__questions details { padding-block: 0.875rem; border-top: 1px solid #587564; }
+      .recognition__questions details:last-child { border-bottom: 1px solid #587564; }
+      .recognition__questions summary { color: #f4f6ec; font-size: 1.075rem; font-weight: 650; cursor: pointer; }
+      .recognition__questions details p { margin-top: 0.375rem; }
+    </style>
     <script src="metrika.js?v=1" data-counter-id="114803002" defer></script>
     <script src="questionnaire.js?v=5" defer></script>
   </head>
@@ -177,18 +183,20 @@
 
       <section class="recognition story-screen" aria-labelledby="recognition-title">
         <div class="recognition__content">
-          <h2 id="recognition-title">Узнаёте себя?</h2>
-          <div class="story-part">
-            <h3>Важный вопрос снова остаётся открытым</h3>
-            <p><strong>Вам хочется большего.</strong> Вопросы, о которых вы думаете, изменились, а разговоры в привычном кругу ходят по знакомым маршрутам. Иногда вы уже знаете, что вам ответят, ещё до того, как спросите. После разговора вопрос остаётся с вами.</p>
-          </div>
-          <div class="story-part">
-            <h3>Куда направить силы?</h3>
-            <p>От этого бывает тесно. Вы чувствуете, что готовы к большему, и пока ищете, куда направить силы. В этом есть и азарт. Вдруг есть возможности, которых вы сейчас даже не видите?</p>
-          </div>
-          <div class="story-part">
-            <h3>Хочется услышать другой взгляд</h3>
-            <p>Хочется найти людей с другим опытом и взглядом. Чтобы можно было говорить с ними откровенно, услышать вопрос, который заставит задуматься, и увидеть больше вариантов. А потом вернуться к ним и рассказать, что получилось.</p>
+          <h2 id="recognition-title">Перед первой встречей</h2>
+          <div class="recognition__questions">
+            <details open>
+              <summary>Можно прийти без готового вопроса?</summary>
+              <p>Да. Я принесу тему и общий пример. Можно послушать, как рассуждают другие, и подключиться, если по ходу вспомнится своя ситуация.</p>
+            </details>
+            <details open>
+              <summary>Обязательно рассказывать о себе?</summary>
+              <p>Вы сами решаете, чем готовы поделиться. В начале встречи мы договариваемся, как обращаемся с тем, что прозвучит в группе.</p>
+            </details>
+            <details open>
+              <summary>А если я смогу прийти только на часть встреч?</summary>
+              <p>Выбирайте встречи по теме и времени. На каждой начинаем с общего материала, который разбираем вместе.</p>
+            </details>
           </div>
         </div>
       </section>
