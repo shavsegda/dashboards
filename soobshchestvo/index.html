@@ -22,6 +22,19 @@
         .recognition__meeting-flow { grid-template-columns: minmax(0, 1fr); }
       }
     </style>
+    <style id="smysl-arrival-screen">
+      .recognition__content--arrival {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: center;
+        gap: clamp(1.5rem, 5vw, 3.5rem);
+        max-width: 64rem;
+      }
+      .recognition__content--arrival .section-art { box-sizing: border-box; border: 1px solid #587564; }
+      @media (max-width: 44rem) {
+        .recognition__content--arrival { grid-template-columns: minmax(0, 1fr); }
+      }
+    </style>
     <script src="metrika.js?v=1" data-counter-id="114803002" defer></script>
     <script src="questionnaire.js?v=5" defer></script>
   </head>
@@ -35,7 +48,7 @@
             <p>Раз в неделю я приношу одну идею о том, как устроен человек. Мы разбираем её на примере, а потом пробуем на ситуациях, которые участники приносят с собой.</p>
             <p>Из разговора можно унести следующий шаг, а на другой встрече — вернуться к тем же людям и рассказать, что получилось.</p>
             <div class="hero__action">
-              <a class="action" href="anketa/">Прийти на ближайшую встречу</a>
+              <a class="action" href="https://t.me/shapovalov_vsegda?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BF%D0%B0%D1%81%D1%82%D1%8C%20%D0%B2%20%C2%AB%D0%A1%D0%BC%D1%8B%D1%81%D0%BB%C2%BB" target="_blank" rel="noopener">Прийти на ближайшую встречу</a>
               <span>Участие — <strong>10 000 ₽ в месяц</strong></span>
             </div>
           </div>
@@ -122,21 +135,21 @@
         </div>
       </section>
 
-      <section class="jobs" id="participation-outcomes" aria-label="Три результата участия">
-        <ol class="jobs__list" role="list">
-          <li>
-            <h2>Найти, с кем поговорить.</h2>
-            <p>Понять, кто уже проходил через похожую ситуацию и у кого есть опыт, который пригодится вам сейчас.</p>
-          </li>
-          <li>
-            <h2>Увидеть, что вы упускаете.</h2>
-            <p>Рассказать, что происходит, услышать, как другие видят вашу ситуацию, и выбрать, что попробовать дальше.</p>
-          </li>
-          <li>
-            <h2>Продолжить знакомство.</h2>
-            <p>Найти человека, с которым хочется вернуться к разговору: рассказать, что получилось, или обсудить следующий вопрос.</p>
-          </li>
-        </ol>
+      <section class="recognition story-screen" id="participation-outcomes" aria-labelledby="smysl-arrival-title">
+        <div class="recognition__content recognition__content--arrival">
+          <div>
+            <h2 id="smysl-arrival-title">Как попасть на ближайшую встречу</h2>
+            <div class="story-part">
+              <h3>Напишите мне в Telegram</h3>
+              <p>Откроется чат с готовым сообщением «Хочу попасть в „Смысл“». Отправьте его, и я пришлю тему, время и условия ближайшей встречи.</p>
+            </div>
+            <div class="hero__action">
+              <a class="action" href="https://t.me/shapovalov_vsegda?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BF%D0%B0%D1%81%D1%82%D1%8C%20%D0%B2%20%C2%AB%D0%A1%D0%BC%D1%8B%D1%81%D0%BB%C2%BB" target="_blank" rel="noopener">Написать в Telegram</a>
+              <span>Онлайн раз в неделю<br><strong>10 000 ₽ в месяц</strong></span>
+            </div>
+          </div>
+          <img class="section-art" src="assets/intake-question.webp" alt="Женщина обдумывает сообщение, сидя за столом." width="1000" height="750" loading="lazy" decoding="async">
+        </div>
       </section>
 
       <section class="benefits" aria-labelledby="benefits-title">
