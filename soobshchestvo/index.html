@@ -35,6 +35,42 @@
         .recognition__content--arrival { grid-template-columns: minmax(0, 1fr); }
       }
     </style>
+    <style id="smysl-host-screen">
+      .smysl-host {
+        color-scheme: light;
+        background: #eeeadd;
+        color: #122d28;
+        padding-block: clamp(3rem, 6vw, 6rem);
+      }
+      .smysl-host .recognition__content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(12rem, 24vw, 17rem);
+        grid-template-areas: 'title portrait' 'bio portrait';
+        align-items: start;
+        align-content: center;
+        gap: 1.25rem clamp(1.75rem, 5vw, 4rem);
+        max-width: 64rem;
+      }
+      .smysl-host h2 { grid-area: title; margin: 0; color: inherit; }
+      .smysl-host__bio { grid-area: bio; }
+      .smysl-host p, .smysl-host strong, .smysl-host a { color: inherit; }
+      .smysl-host a { text-decoration: underline; text-underline-offset: 0.18em; }
+      .smysl-host__portrait {
+        grid-area: portrait;
+        align-self: center;
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 0.75rem;
+      }
+      @media (max-width: 44rem) {
+        .smysl-host .recognition__content {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: 'title' 'portrait' 'bio';
+        }
+        .smysl-host__portrait { max-width: 14rem; }
+      }
+    </style>
     <style id="smysl-questions-screen">
       .recognition__questions details { padding-block: 0.875rem; border-top: 1px solid #587564; }
       .recognition__questions details:last-child { border-bottom: 1px solid #587564; }
@@ -187,6 +223,18 @@
               <dd>В воскресенье другая участница прямо спросила человека, почему сорвалась их договорённость. Он сказал, что не знает причины. Ей хватило ответа, чтобы перестать прокручивать историю.</dd>
             </div>
           </dl>
+        </div>
+      </section>
+
+      <section class="recognition story-screen smysl-host" aria-labelledby="smysl-host-title">
+        <div class="recognition__content" id="vedushchiy">
+          <h2 id="smysl-host-title">Кто ведёт «Смысл»</h2>
+          <img class="smysl-host__portrait" src="/assets/lichnaya-glavnaya/aleksey.jpg" alt="Портрет Алексея Шаповалова" width="700" height="700" loading="lazy" decoding="async">
+          <div class="smysl-host__bio">
+            <p><strong>Я Алексей Шаповалов, преподаватель управленческих навыков.</strong> На практикумах мы с руководителями разбираем их рабочие задачи, выбираем, что попробовать, и смотрим, что получилось.</p>
+            <p>В «Смысле» мне нравится разбираться в исследованиях о том, как люди думают и поступают, а потом обсуждать их на примерах из нашей жизни. На первой встрече я сам поймал себя на том, как быстро сделал вывод о человеке и как быстро передумал, узнав одну новую деталь. Ради таких разговоров я и собрал «Смысл».</p>
+            <p><a href="/">Подробнее обо мне</a></p>
+          </div>
         </div>
       </section>
 
