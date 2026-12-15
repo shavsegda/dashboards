@@ -706,7 +706,7 @@ main section.roomy .bio-layout h2{font-size:1.95em}
 .cert-preview:empty{border:0}
 
 
-#gift{background:#efabbf}
+:is(#gift,#for-two){background:#efabbf}
 #together{background:#0d1112;color:white}
 main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
 .presents h2{font-size:clamp(32px,min(4.5vw,6.6svh),83px);margin-bottom:.4em}
@@ -717,8 +717,8 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
 .present-end p{font-weight:550;line-height:1.25;max-width:58ch}
 #together .present-end p{font-size:1.21em}
 .present-end a{flex:none}
-#gift .cta{color:white;background:#0d1112}
-#gift .cta:hover{background:white;color:#0d1112}
+:is(#gift,#for-two) .cta{color:white;background:#0d1112}
+:is(#gift,#for-two) .cta:hover{background:white;color:#0d1112}
 .presents .previous{background:white}
 .per-person{display:inline-block;font-size:max(15px,.84em);margin-top:.7em}
 .presents.dense .samples{max-width:min(100%,126svh);margin:2svh 0}
@@ -754,58 +754,58 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
 
 @media(max-width:350px) and (max-height:650px){.presents.tight .samples{max-width:28svh}.presents.tight .present-lead{font-size:14px}}
 
-#gift .gift-value{display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;margin-top:1.2em;line-height:1.24}
-#gift .gift-value p{margin:0;max-width:54ch}
-#gift .gift-value strong{display:block;font-size:1.14em;margin-bottom:.3em;letter-spacing:-.03em}
-#gift .samples figure{margin:0;min-width:0;display:block}
-#gift .samples figcaption{font-size:max(14px,.86em);margin:0 0 .45em;letter-spacing:-.01em;line-height:1.17}
-#gift .cert-head{font-size:5.45cqw;margin:0}
-#gift .cert-wish{font-size:2.9cqw;color:#efabbf;letter-spacing:-.02em;margin-top:2.4cqw}
-#gift .cert-foot{border-top:1px solid #536163;padding-top:1.45cqw}
-#gift .cert-full{font-size:1.93cqw}
-#gift .present-end p{display:block;max-width:61ch}
-#gift.dense .samples,#gift.dense .gift-value,#gift.dense .present-end{max-width:min(100%,123svh)}
-#gift.tight .samples,#gift.tight .gift-value,#gift.tight .present-end{max-width:min(100%,111svh)}
+:is(#gift,#for-two) .gift-value{display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;margin-top:1.2em;line-height:1.24}
+:is(#gift,#for-two) .gift-value p{margin:0;max-width:54ch}
+:is(#gift,#for-two) .gift-value strong{display:block;font-size:1.14em;margin-bottom:.3em;letter-spacing:-.03em}
+:is(#gift,#for-two) .samples figure{margin:0;min-width:0;display:block}
+:is(#gift,#for-two) .samples figcaption{font-size:max(14px,.86em);margin:0 0 .45em;letter-spacing:-.01em;line-height:1.17}
+:is(#gift,#for-two) .cert-head{font-size:5.45cqw;margin:0}
+:is(#gift,#for-two) .cert-wish{font-size:2.9cqw;color:#efabbf;letter-spacing:-.02em;margin-top:2.4cqw}
+:is(#gift,#for-two) .cert-foot{border-top:1px solid #536163;padding-top:1.45cqw}
+:is(#gift,#for-two) .cert-full{font-size:1.93cqw}
+:is(#gift,#for-two) .present-end p{display:block;max-width:61ch}
+:is(#gift,#for-two).dense .samples,:is(#gift,#for-two).dense .gift-value,:is(#gift,#for-two).dense .present-end{max-width:min(100%,123svh)}
+:is(#gift,#for-two).tight .samples,:is(#gift,#for-two).tight .gift-value,:is(#gift,#for-two).tight .present-end{max-width:min(100%,111svh)}
 @media(max-width:740px) and (orientation:portrait){
- #gift .gift-value,#gift.dense .gift-value,#gift.tight .gift-value{display:block;max-width:none;margin:.6em 0}
- #gift .gift-value strong{display:inline;font-size:1em}
- #gift .gift-value p+p{margin-top:.45em}
- #gift .samples,#gift.dense .samples,#gift.tight .samples{max-width:min(100%,34svh);margin:1.25svh auto}
- #gift .present-end p{font-size:15px}
- #gift .samples figcaption{margin-bottom:.2em}
- #gift.tight .samples{max-width:30svh}
- #gift.tight .gift-value{font-size:15px}
- #gift.tight .present-end .cta{margin-top:.5em}
+ :is(#gift,#for-two) .gift-value,:is(#gift,#for-two).dense .gift-value,:is(#gift,#for-two).tight .gift-value{display:block;max-width:none;margin:.6em 0}
+ :is(#gift,#for-two) .gift-value strong{display:inline;font-size:1em}
+ :is(#gift,#for-two) .gift-value p+p{margin-top:.45em}
+ :is(#gift,#for-two) .samples,:is(#gift,#for-two).dense .samples,:is(#gift,#for-two).tight .samples{max-width:min(100%,34svh);margin:1.25svh auto}
+ :is(#gift,#for-two) .present-end p{font-size:15px}
+ :is(#gift,#for-two) .samples figcaption{margin-bottom:.2em}
+ :is(#gift,#for-two).tight .samples{max-width:30svh}
+ :is(#gift,#for-two).tight .gift-value{font-size:15px}
+ :is(#gift,#for-two).tight .present-end .cta{margin-top:.5em}
 }
 
-#gift .samples,#gift .gift-value,#gift .present-end{margin-inline:auto}
-#gift .per-person{display:inline-block}
+:is(#gift,#for-two) .samples,:is(#gift,#for-two) .gift-value,:is(#gift,#for-two) .present-end{margin-inline:auto}
+:is(#gift,#for-two) .per-person{display:inline-block}
 @media(min-width:741px){
- #gift .samples,#gift .gift-value,#gift .present-end{margin-inline:0}
- #gift.dense .samples,#gift.dense .gift-value,#gift.dense .present-end{max-width:min(100%,135svh)}
+ :is(#gift,#for-two) .samples,:is(#gift,#for-two) .gift-value,:is(#gift,#for-two) .present-end{margin-inline:0}
+ :is(#gift,#for-two).dense .samples,:is(#gift,#for-two).dense .gift-value,:is(#gift,#for-two).dense .present-end{max-width:min(100%,135svh)}
 }
 @media(max-height:820px) and (max-width:740px),(max-height:510px) and (orientation:landscape){
- #gift.tight .gift-value span{display:none}
- #gift.tight .gift-value p+p{margin-top:.22em}
- #gift.tight .present-end p{font-size:14px}
+ :is(#gift,#for-two).tight .gift-value span{display:none}
+ :is(#gift,#for-two).tight .gift-value p+p{margin-top:.22em}
+ :is(#gift,#for-two).tight .present-end p{font-size:14px}
 }
 @media(max-height:710px) and (orientation:portrait){
- #gift.tight .samples{max-width:27svh}
- #gift.tight .per-person{font-size:13px;margin-top:.25em}
- #gift.tight .present-end p{font-size:14px}
- #gift.tight .gift-value{font-size:14px}
+ :is(#gift,#for-two).tight .samples{max-width:27svh}
+ :is(#gift,#for-two).tight .per-person{font-size:13px;margin-top:.25em}
+ :is(#gift,#for-two).tight .present-end p{font-size:14px}
+ :is(#gift,#for-two).tight .gift-value{font-size:14px}
 }
 @media(max-height:600px) and (orientation:portrait),(max-height:510px) and (orientation:landscape){
- #gift.tight .samples{grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%;gap:8px;margin-block:1em}
- #gift.tight .samples figcaption{font-size:13px}
- #gift.tight .present-end{display:flex;flex-wrap:wrap}
+ :is(#gift,#for-two).tight .samples{grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%;gap:8px;margin-block:1em}
+ :is(#gift,#for-two).tight .samples figcaption{font-size:13px}
+ :is(#gift,#for-two).tight .present-end{display:flex;flex-wrap:wrap}
 }
 @media(max-height:510px) and (orientation:landscape){
- #gift.tight .samples{max-width:86svh;margin:.25em 0}
- #gift.tight .gift-value p+ p{margin:0}
- #gift.tight .gift-value{margin-top:.3em;font-size:14px}
- #gift.tight .present-end{flex-wrap:nowrap;max-width:none}
- #gift.tight .per-person{margin-top:.1em}
+ :is(#gift,#for-two).tight .samples{max-width:86svh;margin:.25em 0}
+ :is(#gift,#for-two).tight .gift-value p+ p{margin:0}
+ :is(#gift,#for-two).tight .gift-value{margin-top:.3em;font-size:14px}
+ :is(#gift,#for-two).tight .present-end{flex-wrap:nowrap;max-width:none}
+ :is(#gift,#for-two).tight .per-person{margin-top:.1em}
 }
 
 #together .wrap{max-width:1550px}
@@ -922,6 +922,95 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
 @media(max-height:510px) and (orientation:landscape){#together.tight .invite-visual{max-width:60svh}#together.tight .invite-bottom{display:none}#together.tight .invite-grid{grid-template-columns:34% 1fr}#together.tight .invite-form label{margin:0}#together.tight .invite-tools{margin-top:.25em}#together.tight .sample-label{font-size:13px}}
 @media(max-width:740px) and (orientation:portrait){#together.tight .chat-example {font-size:13px}#together.tight .invite-visual{max-width:37svh}#together.tight .invite-visual canvas{max-height:23svh;object-fit:contain}#together.tight .invite-form textarea{height:2.6em;min-height:2.6em}}
 @media(max-height:710px) and (orientation:portrait){#together.tight .invite-visual{max-width:100%}#together.tight .chat-example{display:grid;grid-template-columns:45% 1fr;align-items:center}#together.tight #invite-address{grid-column:1/-1;text-align:center}#together.tight #invite-line{margin:.25em .5em}#together.tight #invite-info{font-size:13px}} @media(max-height:510px) and (orientation:landscape){#together.tight .invite-visual{max-width:100%}#together.tight .chat-example{font-size:13px}#together.tight .invite-grid{grid-template-columns:40% 1fr}#together.tight canvas{max-height:37svh;object-fit:contain}}
+
+#for-two{background:#a4dfca}
+#for-two h2{max-width:23em;font-size:clamp(31px,min(4.35vw,6.45svh),80px)}
+#for-two .ticket .cert-head{font-size:6.7cqw}
+#for-two .paired{background:white}
+#for-two .pair-prices{display:flex;flex-wrap:wrap;gap:.45em 1.4em;font-size:1.04em;font-weight:650;margin-bottom:.75em}
+#for-two .pair-prices a{text-decoration-thickness:1px}
+#for-two .samples{margin-block:1.8svh}
+#for-two .present-end p{font-size:.95em}
+#for-two.tight .samples{max-width:min(100%,104svh)}
+#for-two .per-person{margin-top:.65em}
+@media(max-width:740px) and (orientation:portrait){
+ #for-two .pair-prices{font-size:15px;gap:.25em .8em}
+ #for-two .pair-prices span{width:100%}
+ #for-two .samples,#for-two.dense .samples{max-width:min(100%,32svh);margin:1svh auto}
+ #for-two .present-end p{font-size:15px}
+ #for-two.tight .samples{max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #for-two.tight .samples figcaption{font-size:13px}
+ #for-two.tight h2{font-size:26px}
+ #for-two.tight .gift-value p+p{margin-top:.42em}
+ #for-two.tight .per-person{max-width:82%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #for-two.tight .samples{max-width:74svh}
+ #for-two.tight .gift-value{display:none}
+ #for-two.tight h2{font-size:23px;max-width:none}
+ #for-two.tight .pair-prices{margin-bottom:.4em}
+}
+
+#for-two .ticket .cert-wish{color:#0d1112;font-size:2.08cqw;margin-top:0}
+#for-two .samples{margin-inline:0}
+#for-two .cert-full{font-size:2cqw}
+#for-two .ticket .cert-foot{padding-top:0;border-top:none}
+#for-two .cert-foot{padding-top:0}
+#for-two .ticket .cert-head{margin-top:1.45cqw}
+#for-two .reverse.paired{background:white}
+#together .pair-lead{font-size:1.06em;max-width:76ch}
+#together .pair-cost{font-size:.96em;margin-top:.62em;max-width:none;color:#deeaeb}
+#together .pair-cost strong{color:var(--blue)}
+#together.dense .invite-visual{max-width:58svh}
+#together.tight .invite-visual{max-width:50svh}
+#together.tight .invite-bottom{margin-top:.45em;padding-top:.45em}
+@media(min-width:741px) and (min-height:521px){
+ #for-two.tight .samples{max-width:min(100%,123svh)}
+ #for-two.dense .gift-value,#for-two.tight .gift-value{max-width:none}
+ #for-two.tight .gift-value{margin-top:.65em}
+ #for-two.tight .present-end{max-width:none}
+}
+@media(max-width:740px) and (orientation:portrait){
+ #together.tight .invite-visual{max-width:100%}
+ #together.tight .chat-example{display:grid;grid-template-columns:47% 1fr;align-items:center}
+ #together.tight #invite-address{display:block;grid-column:1/-1;text-align:center}
+ #together.tight .pair-lead,#together.tight .pair-cost{font-size:15px;line-height:1.18}
+ #together.tight .invite-bottom{display:none}
+ #together.tight .invite-form label{margin-bottom:.2em}
+ #together.tight .invite-form :is(input,textarea){margin-bottom:.35em}
+}
+@media(max-width:355px) and (max-height:640px){
+ #for-two.tight .gift-value p+p{display:none}
+ #for-two.tight .pair-prices{font-size:14px;gap:.22em}
+ #for-two.tight .gift-value{font-size:14px}
+ #for-two.tight h2{font-size:24px}
+ #for-two.tight .present-end .cta{margin:0}
+ #together.tight .pair-lead,#together.tight .pair-cost{font-size:14px}
+ #together.tight #invite-address{display:none}
+ #together.tight #invite-line{font-size:12px}
+ #together.tight .invite-form label{display:none}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #together.tight .invite-visual{max-width:100%}
+ #together.tight .invite-grid{grid-template-columns:1fr 1fr}
+ #together.tight .chat-example{display:grid;grid-template-columns:46% 1fr;align-items:center}
+ #together.tight #invite-address{grid-column:1/-1}
+ #together.tight .pair-lead,#together.tight .pair-cost{font-size:14px;max-width:none;line-height:1.12;margin-top:.3em}
+ #together.tight .invite-tools{margin:0}
+ #together.tight .invite-form :is(input,textarea){padding:.23em}
+ #together.tight .invite-form .cta{padding:.49em 1em}
+ #together.tight .invite-form #invite-info{font-size:13px;margin-top:.25em}
+ #together.tight .invite-tools button,#together.tight .invite-tools a{font-size:13px}
+}
+@media(max-width:355px) and (max-height:640px){
+ #together.tight .pair-lead,#together.tight .pair-cost{font-size:14px;line-height:1.12;margin-top:.3em}
+ #together.tight #invite-line{margin:0 .25em;font-size:12px}
+ #together.tight .invite-form button{font-size:13px}
+ #together.tight .invite-form .invite-tools{gap:.65em}
+ #together.tight .invite-form .invite-tools button,#together.tight .invite-form .invite-tools a{font-size:12px}
+ #together.tight .sample-label{position:absolute;clip-path:inset(100%)}
+ #for-two.tight .present-end .cta{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -1220,9 +1309,40 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
 <div class="present-end"><p>Напиши мне в&nbsp;Telegram «Хочу подарить участие». После оплаты я&nbsp;пришлю тебе именной сертификат с&nbsp;твоим пожеланием.</p><a class="cta" href="https://t.me/shapovalov_vsegda?text=%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%B8%D0%B5%20%D0%B2%20%C2%AB%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%BC%20%D0%BE%D1%82%D1%81%D1%87%D1%91%D1%82%D0%B5%C2%BB." target="_blank" rel="noopener noreferrer">Подарить участие</a></div>
 <a class="per-person" href="#formats">Форматы и цены за одного участника</a>
 </div><a class="previous" href="#potential" aria-label="К возможностям участника" title="К возможностям участника"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29V4M5 15 16 4l11 11"/></svg></a></section>
+<section id="for-two" class="presents" aria-labelledby="for-two-title"><div class="wrap">
+<h2 id="for-two-title">Пройдите «Обратный отсчёт» вдвоём</h2>
+<div class="gift-value">
+<p><strong>Подари участие себе и близкому человеку.</strong> Ты оплачиваешь два места в одной группе. У каждого будет свой план на 2027 год. <span>А может, появится и общая мечта.</span></p>
+<p><strong>Поддерживайте друг друга.</strong> Вместе начнёте в декабре, сверитесь в январе и подведёте итоги в марте.</p>
+</div>
+<div class="samples" aria-label="Пример именного сертификата на двоих">
+<figure><figcaption>Пример · Лицевая сторона</figcaption><div class="certificate"><div class="cert ticket"><div class="cert-top"><div class="cert-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" role="img" aria-label="Фирменный знак">
+<path transform="matrix(1 0 0 1 0 0)" fill="#0D1112" fill-rule="nonzero" d="M 111 55 C 111 85.37566 86.1518 110 55.5 110 C 24.8482 110 0 85.37566 0 55 C 0 24.62434 24.8482 0 55.5 0 C 86.1518 0 111 24.62434 111 55 Z"/>
+<path transform="matrix(1 0 0 1 110 0)" fill="#0D1112" fill-rule="nonzero" d="M 110 55 C 110 85.37566 85.37566 110 55 110 C 24.62434 110 0 85.37566 0 55 C 0 24.62434 24.62434 0 55 0 C 85.37566 0 110 24.62434 110 55 Z"/>
+</svg>
+Обратный отсчёт</div><div class="cert-type">Сертификат на двоих</div></div>
+<svg class="cert-art" viewBox="0 0 400 400" aria-hidden="true"><circle cx="124.0" cy="130.0" r="90.0" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="276.0" cy="270.0" r="90.0" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="125.6" cy="131.6" r="87.3" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="274.4" cy="268.4" r="87.3" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="127.2" cy="133.2" r="84.6" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="272.8" cy="266.8" r="84.6" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="128.8" cy="134.8" r="81.9" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="271.2" cy="265.2" r="81.9" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="130.4" cy="136.4" r="79.2" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="269.6" cy="263.6" r="79.2" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="132.0" cy="138.0" r="76.5" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="268.0" cy="262.0" r="76.5" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="133.6" cy="139.6" r="73.8" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="266.4" cy="260.4" r="73.8" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="135.2" cy="141.2" r="71.1" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="264.8" cy="258.8" r="71.1" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="136.8" cy="142.8" r="68.4" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="263.2" cy="257.2" r="68.4" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="138.4" cy="144.4" r="65.7" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="261.6" cy="255.6" r="65.7" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="140.0" cy="146.0" r="63.0" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="260.0" cy="254.0" r="63.0" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="141.6" cy="147.6" r="60.3" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="258.4" cy="252.4" r="60.3" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="143.2" cy="149.2" r="57.599999999999994" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="256.8" cy="250.8" r="57.599999999999994" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="144.8" cy="150.8" r="54.9" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="255.2" cy="249.2" r="54.9" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="146.4" cy="152.4" r="52.199999999999996" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="253.6" cy="247.6" r="52.199999999999996" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="148.0" cy="154.0" r="49.5" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="252.0" cy="246.0" r="49.5" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="149.6" cy="155.6" r="46.8" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="250.4" cy="244.4" r="46.8" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="151.2" cy="157.2" r="44.099999999999994" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="248.8" cy="242.8" r="44.099999999999994" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="152.8" cy="158.8" r="41.4" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="247.2" cy="241.2" r="41.4" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="154.4" cy="160.4" r="38.699999999999996" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="245.6" cy="239.6" r="38.699999999999996" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="156.0" cy="162.0" r="36.0" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="244.0" cy="238.0" r="36.0" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="157.6" cy="163.6" r="33.3" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="242.4" cy="236.4" r="33.3" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="159.2" cy="165.2" r="30.599999999999994" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="240.8" cy="234.8" r="30.599999999999994" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="160.8" cy="166.8" r="27.9" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="239.2" cy="233.2" r="27.9" stroke="#FFF" fill="none" stroke-width="1.5"/><circle cx="162.4" cy="168.4" r="25.19999999999999" stroke="#0D1112" fill="none" stroke-width="1.5"/><circle cx="237.6" cy="231.6" r="25.19999999999999" stroke="#FFF" fill="none" stroke-width="1.5"/></svg>
+<div><div class="cert-name">Аня и Саша</div><div class="cert-head">Наш год<br>начинается<br>здесь.</div></div>
+<div class="cert-note"><div class="cert-wish">Хочу, чтобы через год мы сказали друг другу «Помнишь, как мы всё это придумали?»</div><div class="cert-sign">С любовью, Саша</div></div>
+<div class="cert-full">«Обратный отсчёт» с Алексеем Шаповаловым<span>В декабре спроектируем 2027 год, в январе сверимся, в марте подведём итоги.</span></div>
+<div class="cert-foot"><span>Декабрь 2026 — март 2027</span><span class="cert-kind">Группа онлайн, 26 и 27 декабря</span><span class="cert-preview">Образец</span></div></div></div></figure>
+<figure><figcaption>Пример · Оборотная сторона</figcaption><div class="certificate"><div class="cert reverse paired">
+ <div class="cert-top"><div class="cert-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" role="img" aria-label="Фирменный знак">
+<path transform="matrix(1 0 0 1 0 0)" fill="#0D1112" fill-rule="nonzero" d="M 111 55 C 111 85.37566 86.1518 110 55.5 110 C 24.8482 110 0 85.37566 0 55 C 0 24.62434 24.8482 0 55.5 0 C 86.1518 0 111 24.62434 111 55 Z"/>
+<path transform="matrix(1 0 0 1 110 0)" fill="#0D1112" fill-rule="nonzero" d="M 110 55 C 110 85.37566 85.37566 110 55 110 C 24.62434 110 0 85.37566 0 55 C 0 24.62434 24.62434 0 55 0 C 85.37566 0 110 24.62434 110 55 Z"/>
+</svg>
+Обратный отсчёт</div><div class="cert-type">Декабрь 2026 — март 2027</div></div>
+ <div class="cert-head">А что, если мы вместе<br>можем гораздо больше?</div><div class="reasons"><div><b>Помечтать вдвоём</b><span>Узнать, чего каждому хочется от жизни.</span></div><div><b>Удивить друг друга</b><span>Заметить сильные стороны друг друга.</span></div><div><b>Выбрать своё дело</b><span>У каждого будет собственный план.</span></div><div><b>Найти общее</b><span>Придумать, что хочется сделать вместе.</span></div><div><b>Поддержать друг друга</b><span>Договориться, какая помощь будет кстати.</span></div><div><b>Отметить победы</b><span>В марте порадоваться успехам друг друга.</span></div></div>
+ <div class="cert-full">Два места в одной группе на всю программу с декабря по март.<span class="cert-contact">Ведущий — Алексей Шаповалов. Telegram — @shapovalov_vsegda</span></div></div></div></figure>
+</div>
+<div class="pair-prices"><span>За двоих</span> <a href="#formats">Группа — 100&nbsp;000&nbsp;₽</a> <a href="#formats">VIP-группа — 300&nbsp;000&nbsp;₽</a></div>
+<div class="present-end"><p>В Telegram согласуем даты и проверим, есть ли два места. После полной оплаты пришлю именной сертификат с твоим пожеланием.</p><a class="cta" href="https://t.me/shapovalov_vsegda?text=%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%B8%D0%B5%20%D0%B7%D0%B0%20%D1%81%D0%B5%D0%B1%D1%8F%20%D0%B8%20%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%D0%B0%2C%20%D1%87%D1%82%D0%BE%D0%B1%D1%8B%20%D0%BF%D1%80%D0%BE%D0%B9%D1%82%D0%B8%20%C2%AB%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D1%81%D1%87%D1%91%D1%82%C2%BB%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%B5.%20%D0%92%20%D0%BA%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B5%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%B4%D0%B2%D0%B0%20%D0%BC%D0%B5%D1%81%D1%82%D0%B0%3F%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%20%D0%BD%D0%B0%20%D0%B4%D0%B2%D0%BE%D0%B8%D1%85." target="_blank" rel="noopener noreferrer">Оформить на двоих в Telegram</a></div>
+<a class="per-person" href="#together">Сначала хочу просто пригласить →</a>
+</div><a class="previous" href="#gift" aria-label="К подарочному сертификату" title="К подарочному сертификату"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29V4M5 15 16 4l11 11"/></svg></a></section>
 <section id="together" class="presents" aria-labelledby="together-title"><div class="wrap">
 <h2 id="together-title">А с&nbsp;кем тебе хотелось&nbsp;бы прожить следующий год?</h2>
-<p class="present-lead">Позови близкого человека. Вы сможете обсудить свои планы и решить, как поддерживать друг друга по ходу года.</p>
+<p class="pair-lead">Каждый выберет дело года и составит свой план. А как приятно будет поддерживать друг друга и вместе отмечать победы!</p>
+<p class="pair-cost"><strong>Позвать можно без оплаты и брони.</strong> <a href="#formats">За человека — 50&nbsp;000&nbsp;₽ в группе или 150&nbsp;000&nbsp;₽ в VIP.</a></p>
 <div class="invite-grid">
 <div class="invite-visual">
 <p class="sample-label">Пример в Telegram</p>
@@ -1240,8 +1360,8 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
 <div class="invite-tools"><button type="button" id="invite-caption">Скопировать подпись со ссылкой</button><a id="invite-save" download="obratny-otschet-2027.png">Сохранить PNG</a></div>
 <p role="status" id="invite-status"></p>
 </div></div>
-<div class="invite-bottom"><a href="#formats">Цены за человека</a><a class="ask-pair" href="https://t.me/shapovalov_vsegda?text=%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BF%D1%80%D0%BE%D0%B9%D1%82%D0%B8%20%C2%AB%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D1%81%D1%87%D1%91%D1%82%C2%BB%20%D0%B2%D0%B4%D0%B2%D0%BE%D1%91%D0%BC.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%B2%20%D0%BA%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B5%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%B4%D0%B2%D0%B0%20%D0%BC%D0%B5%D1%81%D1%82%D0%B0%3F" target="_blank" rel="noopener noreferrer">Спросить о двух местах</a></div>
-</div><a class="previous" href="#gift" aria-label="К подарочному сертификату" title="К подарочному сертификату"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29V4M5 15 16 4l11 11"/></svg></a></section>
+<div class="invite-bottom"><a href="#formats">Форматы и даты</a><a class="ask-pair" href="https://t.me/shapovalov_vsegda?text=%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BF%D1%80%D0%BE%D0%B9%D1%82%D0%B8%20%C2%AB%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D1%81%D1%87%D1%91%D1%82%C2%BB%20%D0%B2%D0%B4%D0%B2%D0%BE%D1%91%D0%BC.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%B2%20%D0%BA%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B5%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%B4%D0%B2%D0%B0%20%D0%BC%D0%B5%D1%81%D1%82%D0%B0%3F" target="_blank" rel="noopener noreferrer">Спросить о двух местах</a></div>
+</div><a class="previous" href="#for-two" aria-label="К сертификату на двоих" title="К сертификату на двоих"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29V4M5 15 16 4l11 11"/></svg></a></section>
 <section id="formats" class="pale"><div class="wrap">
 <span id="prices" class="alias"></span><h2>Подари себе время на мечту</h2>
 <p class="lead"><strong>Цена за всю программу с декабря 2026 по март 2027 года.</strong> Во все три формата входят два дня планирования, январская сверка и стратегическая сессия в конце марта.</p>
