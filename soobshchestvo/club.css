@@ -184,6 +184,29 @@
   margin-top: 0.8rem;
 }
 
+.club-next {
+  margin-top: 1.35rem;
+  padding: 0.85rem 1rem;
+  border-inline-start: 2px solid var(--ink);
+  background: var(--wash);
+}
+
+.club-hero .club-next__when {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.club-next h2 {
+  margin-top: 0.4rem;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  text-wrap: pretty;
+}
+
+.club-hero .club-next__summary {
+  margin-top: 0.45rem;
+  font-size: 0.98rem;
+}
+
 .club-hero__visual {
   display: grid;
   place-items: center;
