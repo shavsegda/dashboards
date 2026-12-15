@@ -920,6 +920,8 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
 @media(max-height:710px) and (orientation:portrait){#together.tight .invite-visual{max-width:29svh}#together.tight .invite-tools{gap:.4em}#together.tight .invite-tools button{font-size:13px}} @media(max-height:510px) and (orientation:landscape){#together.tight .invite-visual{max-width:68svh}#together.tight .invite-grid{margin-top:0}}
 @media(max-height:510px) and (orientation:landscape){#together.tight .invite-visual{max-width:70svh}#together.tight .invite-form textarea{height:2.5em;min-height:2.5em}#together.tight .invite-bottom{margin-top:.22em}#together.tight #invite-info{font-size:14px;margin-top:.35em}}
 @media(max-height:510px) and (orientation:landscape){#together.tight .invite-visual{max-width:60svh}#together.tight .invite-bottom{display:none}#together.tight .invite-grid{grid-template-columns:34% 1fr}#together.tight .invite-form label{margin:0}#together.tight .invite-tools{margin-top:.25em}#together.tight .sample-label{font-size:13px}}
+@media(max-width:740px) and (orientation:portrait){#together.tight .chat-example {font-size:13px}#together.tight .invite-visual{max-width:37svh}#together.tight .invite-visual canvas{max-height:23svh;object-fit:contain}#together.tight .invite-form textarea{height:2.6em;min-height:2.6em}}
+@media(max-height:710px) and (orientation:portrait){#together.tight .invite-visual{max-width:100%}#together.tight .chat-example{display:grid;grid-template-columns:45% 1fr;align-items:center}#together.tight #invite-address{grid-column:1/-1;text-align:center}#together.tight #invite-line{margin:.25em .5em}#together.tight #invite-info{font-size:13px}} @media(max-height:510px) and (orientation:landscape){#together.tight .invite-visual{max-width:100%}#together.tight .chat-example{font-size:13px}#together.tight .invite-grid{grid-template-columns:40% 1fr}#together.tight canvas{max-height:37svh;object-fit:contain}}
 </style>
 </head>
 <body>
@@ -1220,7 +1222,7 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
 </div><a class="previous" href="#potential" aria-label="К возможностям участника" title="К возможностям участника"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29V4M5 15 16 4l11 11"/></svg></a></section>
 <section id="together" class="presents" aria-labelledby="together-title"><div class="wrap">
 <h2 id="together-title">А с&nbsp;кем тебе хотелось&nbsp;бы прожить следующий год?</h2>
-<p class="present-lead">Позови близкого человека. У каждого будет свой план. А вдруг у вас есть и общая мечта?</p>
+<p class="present-lead">Позови близкого человека. Вы сможете обсудить свои планы и решить, как поддерживать друг друга по ходу года.</p>
 <div class="invite-grid">
 <div class="invite-visual">
 <p class="sample-label">Пример в Telegram</p>
@@ -1976,8 +1978,8 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
  const byId=id=>document.getElementById('invite-'+id);
  const canvas=byId('image'),ctx=canvas.getContext('2d'),person=byId('name'),words=byId('words'),go=byId('go'),info=byId('info'),status=byId('status');
  const address='https://shapovalov-aleksey.ru/obratny-otschet/#two-days';
- const defaultWish='Мне хочется пройти этот путь с тобой. Давай помечтаем о том, что мы могли бы сделать вместе в 2027 году?';
- const caption='Посмотри программу. Как тебе идея?';
+ const defaultWish='Давай вместе выберем, чему каждый из нас хочет посвятить 2027 год и с чего начнёт в январе.';
+ const caption='У каждого свой план. А поддерживать друг друга и отмечать победы будем вместе. Как тебе идея?';
  byId('line').textContent=caption;
  byId('address').href=address;
  let file,version=0,objectUrl;
