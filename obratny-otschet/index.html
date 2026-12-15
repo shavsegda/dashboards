@@ -190,13 +190,21 @@ main>section+section{position:relative;--back-size:clamp(48px,4.6vw,78px);paddin
 @media(max-width:640px){.timeline article{grid-template-columns:1fr;gap:.55em}.hero .opening{padding-block:1.6em}.hero .links{margin-top:1.25em}.hero h1{font-size:clamp(38px,11vw,64px)}}
 
 /* Каждый раздел занимает окно. Открытые ответы увеличивают высоту раздела. */
-html{scroll-snap-type:y proximity}
+/* Привязка разделов только для компьютеров с мышью. */
+@media(min-width:1025px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html{scroll-snap-type:y proximity}
+}
 html:has(details[open]){scroll-snap-type:none}
+details:not([open]) > :not(summary){display:none!important}
 main>section{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
 main>section>.wrap{width:100%;margin:0 auto}
 main>section+section,main>#program{padding-top:4svh;--back-size:clamp(44px,min(4.5vw,7svh),76px);padding-bottom:calc(var(--back-size) + 4svh)}
 .previous{bottom:2svh}
 .hero .wrap{min-height:100dvh}
+@media (max-width:1024px), (any-pointer:coarse), (hover:none) {
+ html{scroll-snap-type:none}
+ main>section, .hero .wrap{min-height:100vh;min-height:100svh;scroll-snap-align:none}
+}
 body{font-size:clamp(16px,min(1.55vw,2.4svh),27px);line-height:1.32}
 h2{font-size:clamp(32px,min(5.3vw,8svh),96px);margin-bottom:.53em}
 h3{font-size:1.36em}
@@ -2032,7 +2040,10 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
         case 'super-big-job':foldText([q('.promise')],'Что будет после старта');break;
       }
     }
+    const mobileView=matchMedia('(max-width:1024px), (any-pointer:coarse), (hover:none)');
     function layoutSlides(){
+      // Сравниваем с той же высотой, по которой браузер разложил разделы.
+      const screenHeight = Math.round(parseFloat(getComputedStyle(allSlides[0]).minHeight)) || innerHeight;
       for(const slide of allSlides){
         if(slide.querySelector('details[open]')) continue;
         slide.querySelectorAll('.compact-note').forEach(el=>{
@@ -2043,7 +2054,7 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
         slide.querySelectorAll('.only-seats').forEach(info=>{get(info.parentElement,'.copy-date')?.remove();info.classList.remove('only-seats')});
         slide.classList.remove('dense','folded','tight','roomy','roomier','spacious','wide-open','generous')
       }
-      const large = () => allSlides.filter(slide=>!get(slide,'details[open]')&&slide.offsetHeight>innerHeight+1);
+      const large = () => allSlides.filter(slide=>!get(slide,'details[open]')&&slide.offsetHeight>screenHeight+1);
       large().forEach(slide=>slide.classList.add('dense'));
       large().forEach(slide=>{slide.classList.add('folded');shorten(slide,slide.id)});
       large().forEach(slide=>slide.classList.add('tight'));
@@ -2051,7 +2062,7 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
         const q=sel=>get(slide,sel);
         if(slide.id==='formats'){
           foldText([q('.between')],'Работа между встречами');
-          if(slide.offsetHeight>innerHeight+1){
+          if(slide.offsetHeight>screenHeight+1){
             foldText([q('.wrap>.lead')],'Что входит в стоимость');
             slide.querySelectorAll('article').forEach(article=>{
               const note=get(article,'details'),info=get(article,'p:not(details p)');
@@ -2069,7 +2080,7 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
         if(slide.id==='potential')foldText([q('.wrap>p'),q('.wrap>p+p')],'Почему мне это интересно');
         if(slide.id==='after-new-year'){
           foldText([q('.feedback p')],'Зачем возвращаться к плану');
-          if(slide.offsetHeight>innerHeight+1) foldText([q('.key'),q('.key+p')],'Что входит в стоимость');
+          if(slide.offsetHeight>screenHeight+1) foldText([q('.key'),q('.key+p')],'Что входит в стоимость');
         }
       });
 
@@ -2077,22 +2088,32 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
       const sizes = ['roomy','roomier','spacious','wide-open','generous'];
       let candidates = allSlides.filter(slide =>
         !slide.matches('.hero, #formats, #approach, #situations, .presents, .tight') && !slide.querySelector('details[open]') &&
-        get(slide,'.wrap').offsetHeight < innerHeight * .74);
+        get(slide,'.wrap').offsetHeight < screenHeight * .74);
       for(const size of sizes){
         if(!candidates.length) break;
         candidates.forEach(slide=>slide.classList.add(size));
-        const failed = candidates.filter(slide=>slide.offsetHeight>innerHeight+1 || slide.scrollWidth>slide.clientWidth);
+        const failed = candidates.filter(slide=>slide.offsetHeight>screenHeight+1 || slide.scrollWidth>slide.clientWidth);
         failed.forEach(slide=>slide.classList.remove(size));
-        candidates=candidates.filter(slide=>!failed.includes(slide)&&get(slide,'.wrap').offsetHeight<innerHeight*.735);
+        candidates=candidates.filter(slide=>!failed.includes(slide)&&get(slide,'.wrap').offsetHeight<screenHeight*.735);
       }
     }
-    let viewportWidth=innerWidth,viewportHeight=innerHeight,resizeTimer;
+    let viewportWidth=innerWidth, resizeTimer;
     window.addEventListener('resize',()=>{
-      if(innerWidth===viewportWidth && Math.abs(innerHeight-viewportHeight)<110)return;
-      viewportWidth=innerWidth;viewportHeight=innerHeight;
-      clearTimeout(resizeTimer);resizeTimer=setTimeout(layoutSlides,110)
+      // Мобильная панель и клавиатура меняют высоту окна при обычной прокрутке.
+      if(mobileView.matches && viewportWidth===innerWidth)return;
+      viewportWidth=innerWidth;
+      clearTimeout(resizeTimer);
+      resizeTimer=setTimeout(layoutSlides,140);
     });
-    document.fonts.ready.then(()=>{layoutSlides();showTarget()});
+    let userScrolled=false;
+    const markInteraction=()=>{userScrolled=true};
+    for (const type of ['touchstart','wheel','keydown','pointerdown']) {
+      window.addEventListener(type,markInteraction,{once:true,passive:true});
+    }
+    document.fonts.ready.then(()=>{
+      layoutSlides();
+      if(location.hash && !userScrolled)showTarget();
+    });
 
     // После бронирования или отмены обновить остаток здесь.
     const seatsLeft = { group: 15, vip: 5, personal: 2 };
@@ -2117,11 +2138,14 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
       for (let block = item; block; block = block.parentElement.closest('details')) {
         block.open = true;
       }
-      if (target.id === 'free-method') target.scrollIntoView();
+      if(target.matches('section'))target.scrollIntoView();
+      else if (target.id === 'free-method') target.scrollIntoView();
       else if (item || target.classList.contains('alias')) (item || target.closest('section')).scrollIntoView();
     }
     window.addEventListener('hashchange', showTarget);
-    window.addEventListener('load', showTarget);
+    window.addEventListener('load',()=>{
+      if(location.hash && !userScrolled) showTarget();
+    },{once:true});
     document.querySelectorAll('.close').forEach(button => button.onclick = () => {
       const item = button.closest('details');
       item.open = false;
@@ -2205,7 +2229,7 @@ main .presents .wrap{font-size:clamp(16px,min(1.5vw,2.38svh),28px)}
   catch{const field=document.createElement('textarea');field.readOnly=true;field.value=text;field.setAttribute('aria-label','Текст для копирования');status.replaceChildren(field);field.select()}
  };
  person.oninput=words.oninput=draw;
- draw();document.fonts.ready.then(()=>{draw();requestAnimationFrame(layoutSlides)});
+ draw();document.fonts.ready.then(draw);
 })();
 
 </script></body>
