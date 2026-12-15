@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" role="img" aria-label="Фирменный знак">
+<path transform="matrix(1 0 0 1 0 0)" fill="#FFFFFF" fill-rule="nonzero" d="M 111 55 C 111 85.37566 86.1518 110 55.5 110 C 24.8482 110 0 85.37566 0 55 C 0 24.62434 24.8482 0 55.5 0 C 86.1518 0 111 24.62434 111 55 Z"/>
+<path transform="matrix(1 0 0 1 110 0)" fill="#FFFFFF" fill-rule="nonzero" d="M 110 55 C 110 85.37566 85.37566 110 55 110 C 24.62434 110 0 85.37566 0 55 C 0 24.62434 24.62434 0 55 0 C 85.37566 0 110 24.62434 110 55 Z"/>
+</svg>
