@@ -308,3 +308,55 @@ button{font:inherit;color:inherit;cursor:pointer;border:none}
  #vedushchiy{grid-template-columns:34% 1fr}
  #vedushchiy h2{font-size:3.3vw}
 }
+
+/* Карандашные иллюстрации клуба */
+.draw{display:block;width:100%;height:auto;object-fit:contain;mix-blend-mode:multiply}
+#anketa .draw{mix-blend-mode:screen}
+#format .draw{margin-top:3svh;max-height:44svh}
+@media(min-width:761px) and (min-aspect-ratio:1/1){
+section.hero,#choose-your-direction-title{display:grid;grid-template-columns:55fr 41fr;align-items:center;gap:2svh 3vw}
+section.hero{grid-template-rows:1fr auto}
+.strip{grid-column:1/-1}
+.hero h1,#experience-fit-title{font-size:min(5.32vw,9.3svh);line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
+.hero p,.hero p+p,#anketa p{font-size:clamp(17px,min(1.48vw,2.55svh),34px);line-height:1.37;max-width:100%;display:block}
+.hero .draw{max-height:60svh}
+#anketa .draw{max-height:73svh}
+#experience-fit-title{font-size:min(4.85vw,8svh)}
+#format h2{font-size:min(4.1vw,7.1svh)}
+#format{font-size:clamp(16px,min(1.5vw,2.52svh),38px)}
+#format summary{font-size:1.13em}
+}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+.draw{max-height:32svh;margin:auto}
+.hero .draw{max-height:25svh}
+#format .draw{max-height:30svh;margin:2svh auto}
+#anketa .draw{max-height:35svh;margin:3svh auto}
+#experience-fit-title{font-size:clamp(30px,8.2vw,54px)}
+}
+@media(max-width:760px) and (orientation:portrait){
+section.hero{padding-block:2svh;gap:1.35svh;display:grid;grid-template-columns:1.04fr 1fr;grid-template-rows:auto auto;align-content:space-evenly}
+.hero>div:first-child{grid-column:1/-1}
+.hero .draw{grid-area:2/2;max-height:23svh}
+.hero .strip{grid-area:2/1;border:none;align-items:start;padding:0;gap:1.1svh}
+.hero .strip div{display:block;padding:0;font-size:14px}
+.hero .strip b{font-size:16px;margin-bottom:2px}
+.hero p,.hero p+p{font-size:clamp(16px,4.35vw,20px)}
+#format .draw{max-height:26svh;margin:1.4svh auto}
+}
+@media(min-width:761px) and (min-aspect-ratio:3/2){
+ section.hero{padding-block:2.7svh}
+}
+@media(min-width:761px) and (orientation:portrait){
+ section.hero{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:space-evenly;gap:2svh}
+ .hero>div:first-child{grid-column:1/-1}
+ .hero .draw{grid-area:2/2;max-height:24svh}
+ .hero .strip{grid-area:2/1;grid-template-columns:1fr;gap:1.2svh;border:0;padding:0}
+ .hero .strip div{display:block;border:0;padding:0}
+ .hero h1{font-size:min(8vw,6.6svh)}
+}
+@media(max-height:700px) and (max-width:520px){
+ .hero p,.hero p+p{font-size:.92rem;line-height:1.25}
+ .hero .strip{gap:.65svh}
+ #anketa .draw{max-height:29svh}
+}
+@media(max-height:660px) and (max-width:350px){section.hero{padding-block:.8svh}}
