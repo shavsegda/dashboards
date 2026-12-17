@@ -10,7 +10,7 @@
 <meta property="og:description" content="Образовательный клуб Алексея Шаповалова. Один вопрос, два часа и люди, с которыми интересно думать.">
 <meta property="og:image" content="https://shapovalov-aleksey.ru/soobshchestvo/assets/meeting-format.webp">
 <link rel="icon" href="assets/club-mark.svg">
-<link rel="stylesheet" href="club.css?v=19pencil">
+<link rel="stylesheet" href="club.css?v=20mobile">
 <script src="metrika.js?v=16" data-counter-id="114803002" defer></script>
 </head>
 <body id="top">
@@ -117,6 +117,20 @@
 <aside id="consent" hidden aria-label="Настройки аналитики">Можно использовать cookie <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Яндекс Метрики</a>? Так я узнаю, какие разделы интересны посетителям. Выбор можно изменить внизу страницы.
 <div><button id="allow">Разрешить</button><button id="deny">Отказаться</button></div></aside>
 <script>
+// В одну колонку ставим рисунки сразу за заголовками, не дублируя их.
+const singleColumn = matchMedia('(max-width:760px), (max-aspect-ratio:4/5)');
+const artwork = ['.hero', '.people:not(#vedushchiy)', '#vedushchiy', '#choose-your-direction-title'].map(selector => {
+  const block = document.querySelector(selector);
+  const image = block.querySelector('img');
+  const marker = document.createComment('Место рисунка на широком экране');
+  image.before(marker);
+  return {image, marker, title:block.querySelector('h1,h2')};
+});
+function placeArtwork() {
+  artwork.forEach(({image, marker, title}) => (singleColumn.matches ? title : marker).after(image));
+}
+placeArtwork();
+singleColumn.addEventListener('change', placeArtwork);
 // На узком экране показываем по одному шагу встречи.
 const compact = matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5), (max-height: 540px)');
 function arrangeSteps() {

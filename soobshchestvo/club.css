@@ -333,16 +333,6 @@ section.hero{grid-template-rows:1fr auto}
 #anketa .draw{max-height:35svh;margin:3svh auto}
 #experience-fit-title{font-size:clamp(30px,8.2vw,54px)}
 }
-@media(max-width:760px) and (orientation:portrait){
-section.hero{padding-block:2svh;gap:1.35svh;display:grid;grid-template-columns:1.04fr 1fr;grid-template-rows:auto auto;align-content:space-evenly}
-.hero>div:first-child{grid-column:1/-1}
-.hero .draw{grid-area:2/2;max-height:23svh}
-.hero .strip{grid-area:2/1;border:none;align-items:start;padding:0;gap:1.1svh}
-.hero .strip div{display:block;padding:0;font-size:14px}
-.hero .strip b{font-size:16px;margin-bottom:2px}
-.hero p,.hero p+p{font-size:clamp(16px,4.35vw,20px)}
-#format .draw{max-height:26svh;margin:1.4svh auto}
-}
 @media(min-width:761px) and (min-aspect-ratio:3/2){
  section.hero{padding-block:2.7svh}
 }
@@ -354,9 +344,56 @@ section.hero{padding-block:2svh;gap:1.35svh;display:grid;grid-template-columns:1
  .hero .strip div{display:block;border:0;padding:0}
  .hero h1{font-size:min(8vw,6.6svh)}
 }
-@media(max-height:700px) and (max-width:520px){
- .hero p,.hero p+p{font-size:.92rem;line-height:1.25}
- .hero .strip{gap:.65svh}
- #anketa .draw{max-height:29svh}
+
+/* В одну колонку читаем от заголовка к рисунку и объяснению. */
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ section.hero{display:flex;padding-block:1.75svh;gap:1.6svh}
+ .hero h1{font-size:min(9vw,4.6svh);margin:1.3svh 0 0}
+ .hero small{margin-bottom:0}
+ .hero .draw{max-height:19svh;margin:1.3svh auto}
+ .hero p,.hero p+p{font-size:clamp(1rem,4.15vw,1.25rem);line-height:1.3}
+ .hero .actions{margin-top:2svh;gap:1.4svh}
+ .hero .strip{display:grid;grid-template-columns:1fr;gap:.55svh;padding-top:1.3svh}
+ .hero .strip div{display:grid;grid-template-columns:34% 1fr;border:0;padding:0;font-size:.9rem}
+ .hero .strip b{font-size:1.03em;margin:0}
+ .people:not(#vedushchiy) img{margin:2svh auto;max-height:26svh}
+ #vedushchiy{grid-template-columns:1fr}
+ #vedushchiy div{display:block}
+ #vedushchiy img{margin:1.7svh 0;max-height:20svh;object-position:left}
+ #vedushchiy :is(p+p,a){margin-top:.7em}
+ #anketa .draw{max-height:31svh;margin:2svh auto}
+ #experience-fit-title{margin-bottom:0}
+ #format .draw{max-height:26svh;margin:1.4svh auto}
 }
-@media(max-height:660px) and (max-width:350px){section.hero{padding-block:.8svh}}
+@media(max-width:520px) and (max-height:740px){
+ .hero p,.hero p+p{font-size:.94rem;line-height:1.24}
+ .hero .draw{max-height:16svh;margin:1svh auto}
+ .hero .strip div{font-size:.85rem}
+ .hero .actions{margin-top:1.5svh}
+ #vedushchiy img{max-height:14svh}
+ #anketa .draw{max-height:26svh}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ section.hero{padding-block:1.2svh}
+ #vedushchiy img{object-position:center}
+ #consent{bottom:8px;padding:10px 12px;font-size:.875rem;line-height:1.25}
+ #consent div{margin-top:7px}
+}
+@media(max-width:350px) and (max-height:660px){
+ section.hero{padding-block:.8svh;gap:1svh}
+ .hero .draw{max-height:14svh}
+ .hero .strip{padding-top:.75svh;gap:.3svh}
+ .hero small{font-size:.77rem}
+}
+@media(max-width:760px) {
+ body:has(#consent:not([hidden])) [id^="vstrecha-"]{justify-content:flex-start;padding-top:2svh}
+ body:has(#consent:not([hidden])) .event{gap:1.6svh}
+ body:has(#consent:not([hidden])) .event .actions{margin-top:0}
+}
+@media(max-width:350px) and (max-height:660px){
+ body:has(#consent:not([hidden])) .hero>div:first-child{margin-block:0 auto}
+ body:has(#consent:not([hidden])) .hero .draw{max-height:12svh}
+ body:has(#consent:not([hidden])) .hero h1{margin-top:.6svh}
+ body:has(#consent:not([hidden])) #consent{padding:7px 10px;bottom:4px}
+}
+@media(max-width:350px) and (max-height:660px){body:has(#consent:not([hidden])) .event{gap:.75svh;padding-top:1.5svh}}
