@@ -135,3 +135,6 @@ thead{font-size:.92em;color:#3b5357;border-top:1px solid var(--line)}
  .matrix tr:has(td+td) td:before{content:attr(data-label) " · ";font-weight:550;color:#486268}
 }
 @media print{.chapter .intro{position:static}.chapter .split{display:block}.chapter .blocks{font-size:11pt}.chapter .thought,tr{break-inside:avoid}.tocback,.tail{display:none}.night{background:white;color:black}}
+
+#chapter h1{font-size:max(2.5rem,5.25 * var(--unit));line-height:1.07;letter-spacing:-.045em;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:800px){#chapter h1{font-size:clamp(2rem,8vw,3.5rem)}}
