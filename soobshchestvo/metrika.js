@@ -60,6 +60,8 @@
   }
 
   if (document.querySelector('.hero')) {
+    // Учитываем приход со статьи только после согласия, без данных из упражнения.
+    if (document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname === '/blog/a-esli-sgoryacha-ty-kak-raz-prav.html') track('smysl_from_article_02');
     document.addEventListener('click', event => {
       const link = event.target.closest('a');
       if (!link) return;
