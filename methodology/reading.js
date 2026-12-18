@@ -4,9 +4,11 @@
  const read=document.querySelector('#read');
  if(read){
   try{
-   const [ch,id]=JSON.parse(localStorage.getItem(key)||'[]');
-   if(document.querySelector('.book-list a[href="9-'+Number(ch)+'.html"]') && /^[a-z0-9-]+$/.test(id)){
-    read.href='9-'+Number(ch)+'.html#'+id;read.textContent='Продолжить · 9.'+Number(ch)+' →';
+   const [saved,id]=JSON.parse(localStorage.getItem(key)||'[]');
+   const file=saved==='strategy'?'strategy.html':'9-'+Number(saved)+'.html';
+   const ch=saved==='strategy'?4:Number(saved)>=4?Number(saved)+2:Number(saved);
+   if(document.querySelector('.book-list a[href="'+file+'"]') && /^[a-z0-9-]+$/.test(id)){
+    read.href=file+'#'+id;read.textContent='Продолжить · 9.'+Number(ch)+' →';
    }
   }catch{}
   return;
@@ -18,7 +20,7 @@
   const i=items.findLastIndex(e=>e.getBoundingClientRect().top<=h+.2*innerHeight);
   if(last!==i){
    last=i;loc.textContent=i<0?'Глава 9.'+n:'9.'+n+'.'+(i+1)+' / '+items.length;
-   if(i>=0)try{localStorage.setItem(key,JSON.stringify([n,items[i].id]))}catch{}
+   if(i>=0)try{localStorage.setItem(key,JSON.stringify([n===4?'strategy':n>=6?n-2:n,items[i].id]))}catch{}
   }
   const end=document.querySelector('.tail').getBoundingClientRect().top;
   document.documentElement.style.setProperty('--pct',(100*Math.min(1,Math.max(0,(h-start)/Math.max(1,end-start-innerHeight+h))))+'%')
