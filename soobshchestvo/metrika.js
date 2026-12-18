@@ -63,7 +63,7 @@
     document.addEventListener('click', event => {
       const link = event.target.closest('a');
       if (!link) return;
-      if (link.hash === '#vstrecha-18-dekabrya') track('smysl_meeting');
+      if (link.hash === '#vstrecha-25-dekabrya') track('smysl_meeting');
       if (link.hash === '#programma') track('smysl_program');
       if (link.dataset.action === 'article') track('smysl_article');
       if (link.hostname === 't.me') {
@@ -75,7 +75,8 @@
       item.addEventListener('toggle', () => {
         if (!item.open) return;
         if (item.closest('.topics')) track('smysl_topic');
-        if (item.matches('.demo')) track('smysl_example');
+        if (item.dataset.review === '02') track('smysl_review_02');
+        else if (item.matches('.demo')) track('smysl_example');
       });
     });
     if ('IntersectionObserver' in window) {
