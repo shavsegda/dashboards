@@ -13,6 +13,12 @@
     if (!['questions', 'notes'].includes(kind)) return;
     const target = document.getElementById(location.hash.slice(1));
     if (!target) return;
+    if (target.closest('#approach')) {
+      const holder=target.closest('details');
+      if(holder)holder.open=true;
+      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+      return;
+    }
     const group = kind === 'questions' ? target.closest('section')?.querySelector('details.questions')
       : target.id === 'start' ? document.querySelector('main details.notes')
       : target.closest('section')?.querySelector('details');
